@@ -22,3 +22,8 @@ The code is organized so anyone can understand the project at a glance:
 - Opening any folder shows exactly what that folder is responsible for, with a short README where it helps.
 
 See `docs/FILE_STRUCTURE.md` for the full map.
+
+## License
+
+Copyright (c) 2027 Dev MosabbiR. All rights reserved. See `LICENSE`.
+No copying, use or sale without permission.
