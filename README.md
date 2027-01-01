@@ -33,3 +33,36 @@ See `docs/FILE_STRUCTURE.md` for the full map.
 
 Copyright (c) 2027 Dev MosabbiR. All rights reserved. See `LICENSE`.
 No copying, use or sale without permission.
+
+## Author
+
+AmrShop is designed and built by **Dev MosabbiR**. The author name appears
+inside the code, package metadata and this README so anyone reading the
+source knows whose project it is. The website itself carries the AmrShop
+name only.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## What works in v1
+
+Home and shop pages, live spinning product previews, the full design
+studio with the free font library, 360 degree preview, PNG and JPEG
+preview download, cart and checkout, customer account with saved designs
+and order tracking, and an admin panel with order status control and SVG
+print file download.
+
+Cart, designs and orders are stored in the browser localStorage for now.
+That is demo storage on one device, not a live backend. Supabase accounts
+and orders, real 3D models, payment confirmation and courier integration
+are the next steps. See `docs/PLAN.md` and `docs/DECISIONS.md`.

@@ -1,0 +1,49 @@
+// AmrShop, designed and built by Dev MosabbiR
+
+// AmrShop app shell. Simple state routing for v1; every page lives in
+// its own folder and customer and admin stay strictly separated.
+import { useEffect, useState } from 'react'
+import { Header, Footer, type Route } from './components/shop/Header'
+import { Home, Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
+import Account from './pages/account'
+import Admin from './pages/admin'
+import DesignStudio from './features/design-editor/DesignStudio'
+import { store } from './lib/storage/local-store'
+import type { ProductId } from './lib/shared/types'
+
+export default function App() {
+  const [route, setRoute] = useState<Route>({ page: 'home' })
+  const go = (r: Route) => { setRoute(r); window.scrollTo({ top: 0 }) }
+  useEffect(() => { document.title = 'AmrShop | Design it. See it. Own it.' }, [])
+
+  let body: React.ReactNode
+  switch (route.page) {
+    case 'products': body = <Products go={go} />; break
+    case 'product': body = <ProductDetail id={route.id as ProductId} go={go} />; break
+    case 'design': {
+      const saved = route.designId ? store.designs().find((d) => d.id === route.designId) : undefined
+      body = (
+        <DesignStudio
+          key={route.id + (route.designId ?? '')}
+          productId={route.id as ProductId}
+          initial={saved ? { color: saved.productColor, elements: saved.elements } : undefined}
+          go={go}
+        />
+      )
+      break
+    }
+    case 'cart': body = <Cart go={go} />; break
+    case 'checkout': body = <Checkout go={go} />; break
+    case 'confirmation': body = <Confirmation orderId={route.orderId} go={go} />; break
+    case 'account': body = <Account key={route.tab ?? 'orders'} tab={route.tab} go={go} />; break
+    case 'admin': body = <Admin />; break
+    default: body = <Home go={go} />
+  }
+  return (
+    <>
+      <Header go={go} route={route} />
+      {body}
+      <Footer go={go} />
+    </>
+  )
+}
