@@ -10,12 +10,14 @@ export const bottleConfig = {
   tagline: 'Carry your design everywhere',
   description: 'A sturdy steel bottle that keeps drinks cold and shows your design all day, at the gym, office or on the road.',
   price: 850,
+  // The photo product is matte navy. Other colors shift the hue of the
+  // real photo inside the bottle silhouette, keeping its matte shading.
   colors: [
-    { name: 'White', hex: '#ffffff' },
-    { name: 'Sand', hex: '#e8dcc4' },
-    { name: 'Charcoal', hex: '#2b2b2e' },
-    { name: 'Coral', hex: '#ff6a3d' },
-    { name: 'Sage', hex: '#b7c4ad' },
+    { name: 'Navy', hex: '#2b44a0' },
+    { name: 'Black', hex: '#1c1c1e' },
+    { name: 'Teal', hex: '#14707a' },
+    { name: 'Purple', hex: '#5b3a8e' },
+    { name: 'Maroon', hex: '#7a2434' },
   ],
   printSize: '180 x 120 mm wrap print',
   deliveryDays: 4,

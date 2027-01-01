@@ -7,7 +7,8 @@ import { useState } from 'react'
 import { store } from '../lib/storage/local-store'
 import { taka, type Order, type OrderStatus } from '../lib/shared/types'
 import { ORDER_STEPS, statusLabel } from '../lib/shared/order-status'
-import { PRODUCTS } from '../features/products'
+import { allProducts } from '../features/products/registry'
+import AddProduct from '../features/admin-products/AddProduct'
 import { FONTS, FONT_CATEGORIES } from '../features/design-editor/fonts/font-library'
 import { TEMPLATES } from '../features/design-editor/templates'
 import { downloadSvg, downloadTransparentPng } from '../features/print-export/export'
@@ -19,6 +20,7 @@ type Tab = 'dashboard' | 'orders' | 'products' | 'library'
 export default function Admin() {
   useStoreVersion()
   const [tab, setTab] = useState<Tab>('dashboard')
+  const [, setCatalogueVersion] = useState(0)
   const orders = store.orders()
   const revenue = orders.filter((o) => o.status !== 'cancelled').reduce((s, o) => s + o.total, 0)
   const active = orders.filter((o) => !['delivered', 'cancelled'].includes(o.status)).length
@@ -126,19 +128,24 @@ export default function Admin() {
       )}
 
       {tab === 'products' && (
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
-          {PRODUCTS.map((p) => (
-            <div key={p.id} className="card" style={{ padding: 22 }}>
-              <h3 style={{ fontSize: 20 }}>{p.name}</h3>
-              <div className="price" style={{ margin: '8px 0' }}>{taka(p.price)}</div>
-              <div className="muted" style={{ lineHeight: 1.7, fontSize: 14 }}>
-                Print: {p.printSize}<br />
-                Colors: {p.colors.map((c) => c.name).join(', ')}<br />
-                Ready in about {p.deliveryDays} days<br />
-                Config file: src/features/products/{p.id}/product.config.ts
+        <div style={{ display: 'grid', gap: 18 }}>
+          <AddProduct onChange={() => setCatalogueVersion((v) => v + 1)} />
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))' }}>
+            {allProducts().map((p) => (
+              <div key={p.id} className="card" style={{ padding: 22 }}>
+                <h3 style={{ fontSize: 20 }}>{p.name}</h3>
+                <div className="price" style={{ margin: '8px 0' }}>{taka(p.price)}</div>
+                <div className="muted" style={{ lineHeight: 1.7, fontSize: 14, wordBreak: 'break-word' }}>
+                  Print: {p.printSize}<br />
+                  Colors: {p.colors.map((c) => c.name).join(', ')}<br />
+                  Ready in about {p.deliveryDays} days<br />
+                  {p.adminAdded
+                    ? 'Added from this panel with auto mockup'
+                    : `Config file: src/features/products/${p.id}/product.config.ts`}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       )}
 

@@ -7,7 +7,7 @@ import { store } from '../lib/storage/local-store'
 import { taka, type Order } from '../lib/shared/types'
 import { ORDER_STEPS, statusLabel } from '../lib/shared/order-status'
 import MockupCanvas from '../features/mockup-3d/MockupCanvas'
-import { productById } from '../features/products'
+import { catalogueById } from '../features/products/registry'
 import { Empty, useStoreVersion } from '../components/ui/ui'
 import type { Route } from '../components/shop/Header'
 
@@ -69,7 +69,7 @@ export default function Account({ tab, go }: { tab?: string; go: (r: Route) => v
                 <div style={{ padding: 18 }}>
                   <strong>{d.name}</strong>
                   <div className="muted" style={{ fontSize: 13, margin: '4px 0 14px' }}>
-                    {productById(d.productId).name} · saved {new Date(d.createdAt).toLocaleDateString('en-GB')}
+                    {catalogueById(d.productId).name} · saved {new Date(d.createdAt).toLocaleDateString('en-GB')}
                   </div>
                   <div style={{ display: 'flex', gap: 8 }}>
                     <button className="btn coral small" onClick={() => go({ page: 'design', id: d.productId, designId: d.id })}>Edit and order</button>

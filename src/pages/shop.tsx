@@ -2,7 +2,7 @@
 
 // Customer shop pages: home, product list, product detail, cart, checkout.
 import { useState } from 'react'
-import { PRODUCTS, productById } from '../features/products'
+import { allProducts, catalogueById } from '../features/products/registry'
 import MockupCanvas from '../features/mockup-3d/MockupCanvas'
 import { TEMPLATES } from '../features/design-editor/templates'
 import { store } from '../lib/storage/local-store'
@@ -10,24 +10,24 @@ import { taka, uid, type DesignElement, type ProductId } from '../lib/shared/typ
 import { Empty, Qty, useStoreVersion } from '../components/ui/ui'
 import type { Route } from '../components/shop/Header'
 
-const sample = (text: string, font: string, color = '#23201d'): DesignElement[] => [
-  { id: 's1', kind: 'text', text, fontFamily: `'${font}', serif`, size: 16, x: 50, y: 46, rotation: 0, color },
-  { id: 's2', kind: 'shape', shape: 'heart', size: 13, x: 50, y: 68, rotation: 0, color: '#ff6a3d' },
+const sample = (text: string, font: string, color = '#23201d', size = 16): DesignElement[] => [
+  { id: 's1', kind: 'text', text, fontFamily: `'${font}', serif`, size, x: 50, y: 46, rotation: 0, color },
+  { id: 's2', kind: 'shape', shape: 'heart', size: size * 0.8, x: 50, y: 68, rotation: 0, color: '#ff6a3d' },
 ]
-const SAMPLES: Record<ProductId, DesignElement[]> = {
+const SAMPLES: Record<string, DesignElement[]> = {
   mug: sample('Good morning', 'Playfair Display'),
-  bottle: sample('Stay strong', 'Bebas Neue'),
-  plate: sample('Ayesha & Rahim', 'Great Vibes'),
-  pen: [{ id: 's1', kind: 'text', text: 'AmrShop', fontFamily: "'Inter', sans-serif", size: 15, x: 50, y: 50, rotation: 90, color: '#23201d' }],
+  bottle: sample('Stay strong', 'Bebas Neue', '#ffffff', 25),
+  plate: sample('Ayesha & Rahim', 'Great Vibes', '#23201d', 13),
+  pen: [{ id: 's1', kind: 'text', text: 'AmrShop', fontFamily: "'Inter', sans-serif", size: 42, x: 50, y: 50, rotation: 90, color: '#ffffff' }],
 }
 
 export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void }) {
-  const p = productById(id)
+  const p = catalogueById(id)
   const [angle, setAngle] = useState(0)
   return (
     <article className="card" style={{ overflow: 'hidden' }}>
-      <div style={{ background: 'linear-gradient(160deg,#fff6e8,#f7ecdc)', padding: 10 }}>
-        <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id]} angle={angle} onAngle={setAngle} />
+      <div style={{ overflow: 'hidden' }}>
+        <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
       </div>
       <div style={{ padding: '18px 20px 22px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
@@ -64,7 +64,7 @@ export function Home({ go }: { go: (r: Route) => void }) {
           </div>
           <p className="muted" style={{ marginTop: 18, fontSize: 14 }}>Free font library · PNG and JPEG preview · bKash, Nagad, cash on delivery</p>
         </div>
-        <div className="card" style={{ background: 'linear-gradient(160deg,#fff6e8,#f3e2c8)', padding: 14 }}>
+        <div className="card" style={{ overflow: 'hidden', padding: 0 }}>
           <MockupCanvas productId="mug" color="#ffffff" elements={SAMPLES.mug} angle={angle} onAngle={setAngle} />
           <p className="muted" style={{ textAlign: 'center', margin: '2px 0 8px', fontSize: 14 }}>Drag to rotate</p>
         </div>
@@ -74,7 +74,7 @@ export function Home({ go }: { go: (r: Route) => void }) {
         <p className="eyebrow">The collection</p>
         <h2 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '10px 0 26px' }}>Pick a product, make it <span className="serif" style={{ color: 'var(--coral-dark)' }}>personal</span></h2>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))' }}>
-          {PRODUCTS.map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
+          {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
         </div>
       </section>
 
@@ -123,21 +123,21 @@ export function Products({ go }: { go: (r: Route) => void }) {
       <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', margin: '10px 0 8px' }}>Every product, ready for your design</h1>
       <p className="muted" style={{ lineHeight: 1.7, maxWidth: 620 }}>Each picture below is live. Drag it to spin the product before you even start designing.</p>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', marginTop: 30 }}>
-        {PRODUCTS.map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
+        {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
       </div>
     </main>
   )
 }
 
 export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => void }) {
-  const p = productById(id)
+  const p = catalogueById(id)
   const [angle, setAngle] = useState(0)
   const [color, setColor] = useState(p.colors[0].hex)
   const [qty, setQty] = useState(1)
   return (
     <main className="wrap" style={{ paddingTop: 44, display: 'grid', gap: 34, gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', alignItems: 'start' }}>
-      <div className="card" style={{ background: 'linear-gradient(160deg,#fff6e8,#f7ecdc)', padding: 14 }}>
-        <MockupCanvas productId={id} color={color} elements={SAMPLES[id]} angle={angle} onAngle={setAngle} />
+      <div className="card" style={{ overflow: 'hidden', padding: 0 }}>
+        <MockupCanvas productId={id} color={color} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
         <p className="muted" style={{ textAlign: 'center', fontSize: 14 }}>Drag to rotate 360 degrees</p>
       </div>
       <div>

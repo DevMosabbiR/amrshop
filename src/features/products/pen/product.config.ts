@@ -10,12 +10,14 @@ export const penConfig = {
   tagline: 'Small gift, big impression',
   description: 'A smooth metal pen printed with a name, logo or short line. Loved for corporate gifts and personal keepsakes.',
   price: 280,
+  // The photo product is matte black. Other colors shift the finish of
+  // the real photo inside the pen silhouette.
   colors: [
-    { name: 'White', hex: '#ffffff' },
-    { name: 'Charcoal', hex: '#2b2b2e' },
-    { name: 'Coral', hex: '#ff6a3d' },
+    { name: 'Black', hex: '#1c1c1e' },
+    { name: 'Silver', hex: '#c8c9cc' },
     { name: 'Gold', hex: '#d9b26a' },
     { name: 'Navy', hex: '#27354d' },
+    { name: 'Coral', hex: '#ff6a3d' },
   ],
   printSize: '60 x 8 mm barrel print',
   deliveryDays: 4,

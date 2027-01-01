@@ -1,5 +1,9 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Where the customer design prints on the Steel Bottle, as fractions of
-// the square mockup canvas. The editor and the print export both read this.
-export const bottlePrintArea = { x: 0.385, y: 0.4, w: 0.23, h: 0.4 }
+// Where the customer design prints on the real product photo, as fractions
+// of the photo itself. Measured on public/products/bottle/mockup.webp and kept
+// in mockup.ts next to the surface and silhouette, so every coordinate for
+// this product lives in one place.
+import { bottlePhoto } from './mockup'
+
+export const bottlePrintArea = bottlePhoto.print

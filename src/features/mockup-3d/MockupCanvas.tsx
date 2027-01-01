@@ -1,5 +1,6 @@
 // AmrShop, designed and built by Dev MosabbiR
 
+// Real product photo with the design printed on its surface.
 // Drag to rotate a full 360 degrees. Scroll or pinch is left to the page;
 // zoom has its own control in the editor and product page.
 import { useEffect, useRef, useState } from 'react'
@@ -42,8 +43,8 @@ export default function MockupCanvas(p: Props) {
   }
   return (
     <canvas
-      ref={ref} width={900} height={900} className={p.className}
-      style={{ touchAction: 'pan-y', cursor: 'grab', width: '100%', height: 'auto', display: 'block' }}
+      ref={ref} width={900} height={1200} className={p.className}
+      style={{ touchAction: 'pan-y', cursor: 'grab', width: '100%', height: 'auto', display: 'block', borderRadius: 14 }}
       onPointerDown={(e) => { (e.target as HTMLElement).setPointerCapture(e.pointerId); down(e.clientX) }}
       onPointerMove={(e) => move(e.clientX)}
       onPointerUp={() => { drag.current = null }}

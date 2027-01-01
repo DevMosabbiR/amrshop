@@ -5,7 +5,7 @@
 import { useMemo, useRef, useState } from 'react'
 import type { DesignElement, ProductId, ShapeKind } from '../../lib/shared/types'
 import { taka, uid } from '../../lib/shared/types'
-import { productById } from '../products'
+import { catalogueById } from '../products/registry'
 import MockupCanvas from '../mockup-3d/MockupCanvas'
 import { downloadPreview } from '../preview-download/download'
 import { FONTS, FONT_CATEGORIES } from './fonts/font-library'
@@ -22,7 +22,7 @@ export default function DesignStudio({ productId, initial, go }: {
   initial?: { color: string; elements: DesignElement[] }
   go: (r: Route) => void
 }) {
-  const product = productById(productId)
+  const product = catalogueById(productId)
   const [color, setColor] = useState(initial?.color ?? product.colors[0].hex)
   const [elements, setElements] = useState<DesignElement[]>(initial?.elements ?? [
     { id: uid(), kind: 'text', text: 'Your design', fontFamily: "'Playfair Display', serif", size: 15, x: 50, y: 46, rotation: 0, color: '#23201d' },

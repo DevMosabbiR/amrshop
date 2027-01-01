@@ -2,9 +2,19 @@
 
 - Vite, React and TypeScript for a fast single page shop that deploys
   anywhere static, with Vercel as the natural home.
-- Canvas rendering for the product mockup in v1. It gives a real drag to
-  rotate 360 preview with light and shade today, and real 3D models can
-  replace the drawing later behind the same interface.
+- Real photo mockups only. Dev rejected drawn canvas mockups and supplied
+  a reference photo of a matte navy bottle with printed text in a
+  lifestyle scene. Every product is now a photorealistic blank product
+  photo, and the customer design is composited onto the measured print
+  area, wrapped and shaded like real print, with drag to rotate 360.
+- Two ways to add a real product. One: Dev sends 4 to 6 photos to Eli,
+  who cleans, calibrates and adds it in code like the current four.
+  Two: admin adds it inside the website with 4 to 6 photos, name, price,
+  shape type and a draggable print area box on the front photo. The
+  product page, studio mockup, rotation across angle photos, downloads,
+  cart and orders are then created automatically. Admin added products
+  and photos are stored in browser storage as data URLs with a size
+  guard until backend storage arrives with Supabase.
 - localStorage for cart, designs and orders in v1, clearly labelled demo
   storage. The Supabase backend is the next step, not a hidden fake.
 - Free Google Fonts only in the editor library, so every font a customer

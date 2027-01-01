@@ -6,22 +6,21 @@ import { mugConfig } from './mug/product.config'
 import { bottleConfig } from './bottle/product.config'
 import { plateConfig } from './plate/product.config'
 import { penConfig } from './pen/product.config'
-import { mugPrintArea } from './mug/print-area'
-import { bottlePrintArea } from './bottle/print-area'
-import { platePrintArea } from './plate/print-area'
-import { penPrintArea } from './pen/print-area'
-import { drawMug } from './mug/mockup'
-import { drawBottle } from './bottle/mockup'
-import { drawPlate } from './plate/mockup'
-import { drawPen } from './pen/mockup'
-import type { ProductId } from '../../lib/shared/types'
+import { mugPhoto } from './mug/mockup'
+import { bottlePhoto } from './bottle/mockup'
+import { platePhoto } from './plate/mockup'
+import { penPhoto } from './pen/mockup'
+import type { PhotoMockup, ProductId } from '../../lib/shared/types'
 
 export const PRODUCTS = [mugConfig, bottleConfig, plateConfig, penConfig]
 export const productById = (id: ProductId) => PRODUCTS.find((p) => p.id === id) ?? mugConfig
 
-export const PRINT_AREAS: Record<ProductId, { x: number; y: number; w: number; h: number }> = {
-  mug: mugPrintArea, bottle: bottlePrintArea, plate: platePrintArea, pen: penPrintArea,
+// Real photo mockup for every product: photo path, measured print area,
+// printable surface edges and silhouette for color tinting.
+export const PHOTO_MOCKUPS: Record<ProductId, PhotoMockup> = {
+  mug: mugPhoto, bottle: bottlePhoto, plate: platePhoto, pen: penPhoto,
 }
-export const PRODUCT_DRAW: Record<ProductId, (ctx: CanvasRenderingContext2D, W: number, H: number, color: string) => void> = {
-  mug: drawMug, bottle: drawBottle, plate: drawPlate, pen: drawPen,
+export const PRINT_AREAS: Record<ProductId, { x: number; y: number; w: number; h: number }> = {
+  mug: mugPhoto.print, bottle: bottlePhoto.print,
+  plate: platePhoto.print, pen: penPhoto.print,
 }

@@ -1,26 +1,21 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Canvas drawing of the Metal Pen body with light and shade, so the
-// 360 preview feels like a real product. A real 3D model can replace
-// this drawing later without touching the editor.
-import { bodyGradient, roundRect, shade } from '../../../lib/shared/canvas-color'
+// Real photo mockup for the Metal Pen. The blank matte black pen photo
+// lives in public/products/pen/mockup.webp. The design prints on the lower
+// barrel below the clip, wrapping the narrow cylinder.
+import type { PhotoMockup } from '../../../lib/shared/types'
 
-export function drawPen(ctx: CanvasRenderingContext2D, W: number, H: number, color: string) {
-
-  const x = W * 0.445, w = W * 0.11
-  // clip
-  ctx.fillStyle = shade(color, -60)
-  roundRect(ctx, x + w - 6, H * 0.17, 12, H * 0.20, 6); ctx.fill()
-  // barrel
-  ctx.fillStyle = bodyGradient(ctx, x, w, color)
-  roundRect(ctx, x, H * 0.13, w, H * 0.62, w / 2); ctx.fill()
-  // ring
-  ctx.fillStyle = '#c9a45c'; ctx.fillRect(x, H * 0.735, w, H * 0.018)
-  // tip
-  const tg = ctx.createLinearGradient(x, 0, x + w, 0)
-  tg.addColorStop(0, '#8a8f96'); tg.addColorStop(0.5, '#e8ebee'); tg.addColorStop(1, '#7c8188')
-  ctx.fillStyle = tg
-  ctx.beginPath(); ctx.moveTo(x + 4, H * 0.755); ctx.lineTo(x + w - 4, H * 0.755); ctx.lineTo(W / 2, H * 0.885); ctx.closePath(); ctx.fill()
-  ctx.fillStyle = '#33373d'
-  ctx.beginPath(); ctx.arc(W / 2, H * 0.888, 5, 0, Math.PI * 2); ctx.fill()
+export const penPhoto: PhotoMockup = {
+  src: '/products/pen/mockup.webp',
+  focalY: 0.52,
+  zoom: 1.08,
+  baseColor: '#1c1c1e',
+  baseTone: 'dark',
+  surface: { left: 0.458, right: 0.537 },
+  print: { x: 0.462, y: 0.45, w: 0.073, h: 0.3 },
+  shape: 'cylinder',
+  mask: [
+    { kind: 'polygon', points: [[0.47, 0.152], [0.524, 0.152], [0.524, 0.198], [0.458, 0.205], [0.458, 0.765], [0.468, 0.82], [0.49, 0.885], [0.498, 0.9], [0.508, 0.885], [0.53, 0.82], [0.537, 0.765], [0.537, 0.2]] },
+    { kind: 'roundRect', x: 0.43, y: 0.21, w: 0.026, h: 0.225, r: 0.013 },
+  ],
 }

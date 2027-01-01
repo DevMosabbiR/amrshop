@@ -1,5 +1,9 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Where the customer design prints on the Ceramic Mug, as fractions of
-// the square mockup canvas. The editor and the print export both read this.
-export const mugPrintArea = { x: 0.3, y: 0.34, w: 0.4, h: 0.4 }
+// Where the customer design prints on the real product photo, as fractions
+// of the photo itself. Measured on public/products/mug/mockup.webp and kept
+// in mockup.ts next to the surface and silhouette, so every coordinate for
+// this product lives in one place.
+import { mugPhoto } from './mockup'
+
+export const mugPrintArea = mugPhoto.print
