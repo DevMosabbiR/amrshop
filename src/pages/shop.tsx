@@ -4,20 +4,21 @@
 import { useState } from 'react'
 import { allProducts, catalogueById } from '../features/products/registry'
 import MockupCanvas from '../features/mockup-3d/MockupCanvas'
+import LazyProduct3D from '../features/mockup-3d/LazyProduct3D'
 import { TEMPLATES } from '../features/design-editor/templates'
 import { store } from '../lib/storage/local-store'
 import { taka, uid, type DesignElement, type ProductId } from '../lib/shared/types'
 import { Empty, Qty, useStoreVersion } from '../components/ui/ui'
 import type { Route } from '../components/shop/Header'
 
-const sample = (text: string, font: string, color = '#23201d', size = 16): DesignElement[] => [
+const sample = (text: string, font: string, color = '#23201d', size = 12): DesignElement[] => [
   { id: 's1', kind: 'text', text, fontFamily: `'${font}', serif`, size, x: 50, y: 46, rotation: 0, color },
   { id: 's2', kind: 'shape', shape: 'heart', size: size * 0.8, x: 50, y: 68, rotation: 0, color: '#ff6a3d' },
 ]
 const SAMPLES: Record<string, DesignElement[]> = {
   mug: sample('Good morning', 'Playfair Display'),
-  bottle: sample('Stay strong', 'Bebas Neue', '#ffffff', 25),
-  plate: sample('Ayesha & Rahim', 'Great Vibes', '#23201d', 13),
+  bottle: sample('Stay strong', 'Bebas Neue', '#ffffff', 17),
+  plate: sample('Ayesha & Rahim', 'Great Vibes', '#23201d', 10),
   pen: [{ id: 's1', kind: 'text', text: 'AmrShop', fontFamily: "'Inter', sans-serif", size: 42, x: 50, y: 50, rotation: 90, color: '#ffffff' }],
 }
 
@@ -25,7 +26,7 @@ export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void 
   const p = catalogueById(id)
   const [angle, setAngle] = useState(0)
   return (
-    <article className="card" style={{ overflow: 'hidden' }}>
+    <article className="card shelf-card" style={{ overflow: 'hidden' }}>
       <div style={{ overflow: 'hidden' }}>
         <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
       </div>
@@ -45,12 +46,11 @@ export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void 
 }
 
 export function Home({ go }: { go: (r: Route) => void }) {
-  const [angle, setAngle] = useState(18)
   return (
     <main>
       <section className="wrap" style={{ display: 'grid', gap: 30, gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', alignItems: 'center', paddingTop: 54 }}>
         <div>
-          <p className="eyebrow">Custom print studio</p>
+          <p className="eyebrow">Printing press and custom studio</p>
           <h1 style={{ fontSize: 'clamp(42px,6.5vw,72px)', lineHeight: 1.04, margin: '14px 0' }}>
             Design it.<br />See it in <span className="serif" style={{ color: 'var(--coral-dark)' }}>360 degrees.</span><br />Own it.
           </h1>
@@ -64,14 +64,18 @@ export function Home({ go }: { go: (r: Route) => void }) {
           </div>
           <p className="muted" style={{ marginTop: 18, fontSize: 14 }}>Free font library · PNG and JPEG preview · bKash, Nagad, cash on delivery</p>
         </div>
-        <div className="card" style={{ overflow: 'hidden', padding: 0 }}>
-          <MockupCanvas productId="mug" color="#ffffff" elements={SAMPLES.mug} angle={angle} onAngle={setAngle} />
-          <p className="muted" style={{ textAlign: 'center', margin: '2px 0 8px', fontSize: 14 }}>Drag to rotate</p>
+        <div className="press-stage">
+          <span className="press-mark press-mark-tl">+</span>
+          <span className="press-mark press-mark-tr">+</span>
+          <LazyProduct3D productId="mug" color="#ffffff" elements={SAMPLES.mug} height={520} autoRotate={false} />
+          <p className="muted" style={{ textAlign: 'center', margin: '0 0 14px', fontSize: 14, position: 'relative', zIndex: 2 }}>
+            Hold the mug and move it. True 3D, every side.
+          </p>
         </div>
       </section>
 
       <section className="wrap" style={{ marginTop: 84 }}>
-        <p className="eyebrow">The collection</p>
+        <p className="eyebrow">On the studio shelf</p>
         <h2 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '10px 0 26px' }}>Pick a product, make it <span className="serif" style={{ color: 'var(--coral-dark)' }}>personal</span></h2>
         <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))' }}>
           {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
@@ -136,9 +140,17 @@ export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => voi
   const [qty, setQty] = useState(1)
   return (
     <main className="wrap" style={{ paddingTop: 44, display: 'grid', gap: 34, gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', alignItems: 'start' }}>
-      <div className="card" style={{ overflow: 'hidden', padding: 0 }}>
-        <MockupCanvas productId={id} color={color} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
-        <p className="muted" style={{ textAlign: 'center', fontSize: 14 }}>Drag to rotate 360 degrees</p>
+      <div className="press-stage">
+        <span className="press-mark press-mark-tl">+</span>
+        <span className="press-mark press-mark-tr">+</span>
+        {['mug', 'bottle', 'plate', 'pen'].includes(id) ? (
+          <LazyProduct3D productId={id} color={color} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} height={560} />
+        ) : (
+          <MockupCanvas productId={id} color={color} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
+        )}
+        <p className="muted" style={{ textAlign: 'center', fontSize: 14, margin: '0 0 14px', position: 'relative', zIndex: 2 }}>
+          Hold the product and move it. The whole product turns, glossy like a render.
+        </p>
       </div>
       <div>
         <p className="eyebrow">{p.tagline}</p>

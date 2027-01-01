@@ -83,8 +83,11 @@ amrshop/
       courier/               Courier integration
 
     styles/
-      theme.css              AmrShop colors and design tokens
+      theme.css              Desktop styles, colors, design tokens
       fonts.css              Website fonts
+      responsive/
+        tablet.css           Tablet responsive styles only
+        mobile.css           Mobile responsive styles only
 
   public/
     products/pen/            Public product images per product
@@ -113,3 +116,12 @@ amrshop/
    following the pen, mug, bottle and plate pattern.
 5. A change to one product, one feature or one side (customer or admin) must
    not require touching unrelated folders.
+6. Everything in separate files. Desktop styles, tablet responsive,
+   mobile responsive, studio, 3D viewer, background remover and each
+   product model each live in their own file or folder. Mobile
+   responsive code lives only in src/styles/responsive/mobile.css,
+   tablet only in src/styles/responsive/tablet.css, imported in one
+   clear place in src/main.tsx. Standing rule from Dev: when he names
+   a file or area, work only there. Mobile responsive work touches
+   only the mobile responsive file, so fixing one thing never breaks
+   the others.

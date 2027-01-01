@@ -35,6 +35,7 @@ export function drawElement(
   const cy = area.y + (el.y / 100) * area.h
   const size = (el.size / 100) * area.w
   ctx.save()
+  ctx.globalAlpha = el.opacity ?? 1
   ctx.translate(cx, cy)
   ctx.rotate((el.rotation * Math.PI) / 180)
   ctx.fillStyle = el.color
@@ -43,7 +44,7 @@ export function drawElement(
     const weight = el.bold ? '700' : '400'
     const style = el.italic ? 'italic' : 'normal'
     ctx.font = `${style} ${weight} ${size}px ${el.fontFamily ?? 'Inter, sans-serif'}`
-    ctx.textAlign = 'center'
+    ctx.textAlign = el.align ?? 'center'
     ctx.textBaseline = 'middle'
     const lines = (el.text ?? '').split('\n')
     lines.forEach((line, i) =>

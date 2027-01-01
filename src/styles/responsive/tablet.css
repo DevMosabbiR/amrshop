@@ -1,0 +1,10 @@
+/* AmrShop tablet responsive styles. Tablet layout changes live ONLY
+   in this file. Desktop styles stay in theme.css, phone styles in
+   mobile.css, so fixing one size never breaks the others. */
+@media(max-width:1180px){
+  .studio-layout{grid-template-columns:84px minmax(0,1fr) 280px}
+  .studio-panel{grid-column:2;order:3;position:static;max-height:none}
+  .studio-stage{grid-column:2;order:2}
+  .studio-inspector{grid-column:3;grid-row:1/span 2}
+  .studio-rail{grid-row:1/span 2}
+}

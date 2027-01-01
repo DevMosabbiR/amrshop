@@ -13,7 +13,7 @@ export const bottleConfig = {
   // The photo product is matte navy. Other colors shift the hue of the
   // real photo inside the bottle silhouette, keeping its matte shading.
   colors: [
-    { name: 'Navy', hex: '#2b44a0' },
+    { name: 'Navy', hex: '#22357e' },
     { name: 'Black', hex: '#1c1c1e' },
     { name: 'Teal', hex: '#14707a' },
     { name: 'Purple', hex: '#5b3a8e' },

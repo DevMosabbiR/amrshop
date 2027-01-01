@@ -22,3 +22,23 @@
 - Customer and admin code strictly separated. The only shared code is
   order status names, types and small utilities in `src/lib/shared`.
 - One folder per product, each with config, print area, mockup and notes.
+- True 3D mockups, Blender render style. Built in products are real
+  Three.js models (lathe mug, bottle and plate, assembled pen) with
+  glossy physical materials, studio environment light and soft
+  shadow. The whole product rotates by hand, plate included, and the
+  design texture wraps the surface. Product cards keep real photos
+  for speed. Admin added photo products keep the photo mockup.
+- Advanced studio: tool rail, top bar, big 3D press stage, selected
+  layer inspector, bottom tool bar on phones. Background remover
+  floods inward from the picture edges with a strength slider and
+  feathered cutout preview. It is honest client side removal for
+  plain backgrounds, not an AI model.
+- File rule from Dev: everything in separate files. Desktop styles
+  in src/styles/theme.css, tablet responsive only in
+  src/styles/responsive/tablet.css, mobile responsive only in
+  src/styles/responsive/mobile.css, imported in one clear place in
+  src/main.tsx. Studio, 3D viewer, background remover and each
+  product model live in their own files and folders. Standing rule:
+  when Dev names a file or area, work only there, so fixing one
+  thing never breaks the others. Mobile responsive work touches
+  only src/styles/responsive/mobile.css.

@@ -1,3 +1,9 @@
-# Design editor
+# Advanced design studio
 
-The Canva style editor customers use: upload a photo or logo, add text, pick from the free font library, change color, size, position and rotation, add shapes, reorder layers, undo, save the design, then add it to the cart. The design renders live on the product mockup.
+Tool rail, top bar, big true 3D press stage, selected layer
+inspector, bottom tool bar on phones. Templates, text, uploads,
+elements, fonts, colors and layers are one or two taps away.
+
+Background remover lives in uploads/background-remove.ts. It floods
+inward from the picture edges with a strength slider, feathered
+edges and a cutout preview. Best on plain backgrounds.

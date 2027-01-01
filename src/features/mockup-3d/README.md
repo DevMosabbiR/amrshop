@@ -1,13 +1,15 @@
-# Real photo mockup preview
+# True 3D mockup
 
-Every product is a photorealistic lifestyle photo of the blank real
-product. The customer design is composited onto the measured print area
-of the photo: wrapped in slices around curved surfaces (mug, bottle,
-pen), clipped to the center circle on the plate, shaded by the light
-already in the picture, and clipped so it never spills outside the
-product. Dragging rotates the design around the surface through a full
-360 degrees. Admin added products crossfade between their uploaded angle
-photos while turning.
+Built in products are real Three.js models, Blender render style:
+glossy physical materials, studio environment light, soft shadow.
+The whole product rotates by hand, plate included. The design
+texture wraps the surface and turns with the product.
 
-Drawn cartoon mockups were removed on purpose. Mockups must look like
-real product photos, exactly like the reference picture Dev supplied.
+Files:
+- Product3DViewer.tsx: scene, lights, orbit hand control, capture
+- LazyProduct3D.tsx: lazy shell so Three.js loads only when needed
+- design-texture.ts: customer design rendered to surface texture
+- model-types.ts: shared model shape and materials
+- render.ts: real photo mockup for cards and admin added products
+
+Each product model lives in its own product folder as model3d.ts.

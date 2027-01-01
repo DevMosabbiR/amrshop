@@ -24,6 +24,8 @@ export interface DesignElement {
   fontFamily?: string
   bold?: boolean
   italic?: boolean
+  opacity?: number
+  align?: 'left' | 'center' | 'right'
   src?: string
   shape?: ShapeKind
 }

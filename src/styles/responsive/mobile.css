@@ -1,0 +1,18 @@
+/* AmrShop mobile responsive styles. Phone layout changes live ONLY
+   in this file. When Dev asks to work on the mobile responsive
+   version, this is the file to touch, nothing else. */
+@media(max-width:760px){.wrap{padding:0 16px}}
+@media(max-width:760px){
+  .studio-shell{padding:12px 12px 96px}
+  .studio-topbar{top:70px}
+  .studio-layout{display:flex;flex-direction:column}
+  .studio-stage{order:1;width:100%}
+  .studio-panel{order:2;width:100%}
+  .studio-inspector{order:3;width:100%}
+  .studio-stage{margin-top:12px}
+  .studio-panel,.studio-inspector{position:static;max-height:none;margin-top:12px}
+  .studio-rail{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:50;
+    display:flex;overflow-x:auto;padding:8px;box-shadow:var(--shadow)}
+  .studio-rail-btn{flex:1 0 64px;min-height:54px}
+  .press-stage canvas{max-height:62vh}
+}
