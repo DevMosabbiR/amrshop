@@ -55,6 +55,24 @@ body{background:
 .shelf-card::after{content:"";position:absolute;left:18px;right:18px;bottom:86px;height:8px;
   border-radius:50%;background:radial-gradient(ellipse,rgba(84,52,28,.16),transparent 70%);pointer-events:none}
 
+/* Product card 3D stage: same press studio backdrop as the hero,
+   sized for the shelf. Card canvas keeps vertical touch scroll. */
+.card-3d-stage{position:relative;height:340px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 90% 55% at 50% 0%, rgba(255,255,255,.95), transparent 60%),
+    linear-gradient(180deg,#fff8ec 0%,#f7ecdc 62%,#efdfc6 100%);
+  border-bottom:1px solid var(--line)}
+.card-3d-stage::after{content:"";position:absolute;left:8%;right:8%;bottom:6%;height:12px;
+  border-radius:50%;background:radial-gradient(ellipse,rgba(84,52,28,.2),transparent 70%);
+  pointer-events:none}
+.card-3d-stage canvas{touch-action:pan-y;cursor:grab}
+.card-3d-stage canvas:active{cursor:grabbing}
+.card-3d-badge{position:absolute;top:12px;right:36px;z-index:3;pointer-events:none;
+  background:var(--ink);color:#f7ecdc;font-size:11px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:5px 10px}
+.card-3d-placeholder{height:100%;display:grid;place-items:center;
+  color:var(--muted);font-weight:600;font-size:14px}
+
 /* Advanced design studio layout */
 .studio-shell{max-width:1460px;margin:0 auto;padding:18px 18px 8px}
 .studio-topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;

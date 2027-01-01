@@ -26,8 +26,14 @@
   Three.js models (lathe mug, bottle and plate, assembled pen) with
   glossy physical materials, studio environment light and soft
   shadow. The whole product rotates by hand, plate included, and the
-  design texture wraps the surface. Product cards keep real photos
-  for speed. Admin added photo products keep the photo mockup.
+  design texture wraps the surface. Admin added photo products keep
+  the photo mockup.
+- Product cards are true 3D too, same models and hand rotation as
+  the hero (Dev, from the shelf screenshot). Shelf tuning: viewer
+  mounts near the viewport, rendering pauses offscreen, lower pixel
+  ratio and shadow size, gentle idle spin that pauses on grab,
+  vertical touch swipe still scrolls the page. Card stage code
+  lives in src/features/mockup-3d/CardProduct3D.tsx.
 - Advanced studio: tool rail, top bar, big 3D press stage, selected
   layer inspector, bottom tool bar on phones. Background remover
   floods inward from the picture edges with a strength slider and

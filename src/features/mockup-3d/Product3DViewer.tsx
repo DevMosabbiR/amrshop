@@ -29,8 +29,11 @@ interface Props {
   autoRotate?: boolean
   viewCommand?: { name: ViewName; nonce: number }
   captureRef?: React.MutableRefObject<CaptureApi | null>
-  height?: number
+  height?: number | string
   label?: string
+  // Card variant: shelf tuned. Lower pixel ratio, no zoom trapping
+  // page scroll, vertical touch swipe still scrolls the page.
+  variant?: 'stage' | 'card'
 }
 
 const BUILDERS: Record<string, (color: string, tex: THREE.Texture) => ProductModel> = {
@@ -57,8 +60,9 @@ export default function Product3DViewer(p: Props) {
   useEffect(() => {
     const mount = mountRef.current
     if (!mount) return
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    const isCard = p.variant === 'card'
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !isCard })
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCard ? 1.5 : 2))
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFShadowMap
     renderer.toneMapping = THREE.ACESFilmicToneMapping
@@ -67,7 +71,7 @@ export default function Product3DViewer(p: Props) {
     renderer.domElement.style.width = '100%'
     renderer.domElement.style.height = '100%'
     renderer.domElement.style.display = 'block'
-    renderer.domElement.style.touchAction = 'none'
+    renderer.domElement.style.touchAction = isCard ? 'pan-y' : 'none'
     renderer.domElement.style.cursor = 'grab'
     mount.appendChild(renderer.domElement)
 
@@ -79,7 +83,7 @@ export default function Product3DViewer(p: Props) {
     const key = new THREE.DirectionalLight(0xfff2e2, 1.7)
     key.position.set(2.5, 7, 3)
     key.castShadow = true
-    key.shadow.mapSize.set(2048, 2048)
+    key.shadow.mapSize.set(isCard ? 1024 : 2048, isCard ? 1024 : 2048)
     key.shadow.radius = 6
     key.shadow.bias = -0.0004
     scene.add(key)
@@ -100,15 +104,32 @@ export default function Product3DViewer(p: Props) {
     ground.receiveShadow = true
     scene.add(ground)
 
-    camera.position.set(1.4, model.centerY + 0.9, model.cameraDistance)
+    camera.position.set(1.4, model.centerY + 0.9, model.cameraDistance * (isCard ? 1.2 : 1))
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.target.set(0, model.centerY, 0)
     controls.enableDamping = true
     controls.dampingFactor = 0.07
     controls.enablePan = false
+    controls.enableZoom = !isCard
     controls.minDistance = 2.4
     controls.maxDistance = 10
-    controls.autoRotateSpeed = 2.2
+    controls.autoRotate = !!propsRef.current.autoRotate
+    controls.autoRotateSpeed = isCard ? 1.1 : 2.2
+    // OrbitControls forces touch-action none; cards give vertical
+    // swipes back to page scroll, horizontal drag still rotates.
+    renderer.domElement.style.touchAction = isCard ? 'pan-y' : 'none'
+    // Gentle idle spin pauses the moment a hand grabs the product,
+    // then resumes after a short rest.
+    let idleTimer = 0
+    const onGrab = () => { controls.autoRotate = false; window.clearTimeout(idleTimer) }
+    const onRelease = () => {
+      window.clearTimeout(idleTimer)
+      if (propsRef.current.autoRotate) {
+        idleTimer = window.setTimeout(() => { controls.autoRotate = true }, 2600)
+      }
+    }
+    controls.addEventListener('start', onGrab)
+    controls.addEventListener('end', onRelease)
 
     const state = { renderer, scene, camera, controls, model, texture, raf: 0, visible: true, disposed: false }
     stateRef.current = state
@@ -174,6 +195,9 @@ export default function Product3DViewer(p: Props) {
     return () => {
       state.disposed = true
       cancelAnimationFrame(state.raf)
+      window.clearTimeout(idleTimer)
+      controls.removeEventListener('start', onGrab)
+      controls.removeEventListener('end', onRelease)
       ro.disconnect(); io.disconnect()
       controls.dispose()
       scene.traverse((obj) => {
@@ -203,8 +227,8 @@ export default function Product3DViewer(p: Props) {
   }, [p.color])
   useEffect(() => {
     const s = stateRef.current
-    if (s) s.controls.autoRotate = !!p.autoRotate
-  }, [p.autoRotate])
+    if (s && p.variant !== 'card') s.controls.autoRotate = !!p.autoRotate
+  }, [p.autoRotate, p.variant])
 
   // Smooth camera moves for view buttons.
   useEffect(() => {

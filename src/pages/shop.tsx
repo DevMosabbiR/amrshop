@@ -5,6 +5,7 @@ import { useState } from 'react'
 import { allProducts, catalogueById } from '../features/products/registry'
 import MockupCanvas from '../features/mockup-3d/MockupCanvas'
 import LazyProduct3D from '../features/mockup-3d/LazyProduct3D'
+import CardProduct3D from '../features/mockup-3d/CardProduct3D'
 import { TEMPLATES } from '../features/design-editor/templates'
 import { store } from '../lib/storage/local-store'
 import { taka, uid, type DesignElement, type ProductId } from '../lib/shared/types'
@@ -22,20 +23,28 @@ const SAMPLES: Record<string, DesignElement[]> = {
   pen: [{ id: 's1', kind: 'text', text: 'AmrShop', fontFamily: "'Inter', sans-serif", size: 42, x: 50, y: 50, rotation: 90, color: '#ffffff' }],
 }
 
+const BUILT_IN_3D = ['mug', 'bottle', 'plate', 'pen']
+
 export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void }) {
   const p = catalogueById(id)
   const [angle, setAngle] = useState(0)
+  const is3D = BUILT_IN_3D.includes(id)
   return (
     <article className="card shelf-card" style={{ overflow: 'hidden' }}>
-      <div style={{ overflow: 'hidden' }}>
-        <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
-      </div>
+      {is3D ? (
+        <CardProduct3D productId={id} color={p.colors[0].hex} name={p.name}
+          elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} />
+      ) : (
+        <div style={{ overflow: 'hidden' }}>
+          <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
+        </div>
+      )}
       <div style={{ padding: '18px 20px 22px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
           <h3 style={{ fontSize: 20 }}>{p.name}</h3>
           <span className="price">{taka(p.price)}</span>
         </div>
-        <p className="muted" style={{ lineHeight: 1.6, margin: '8px 0 16px' }}>{p.tagline}. Drag the picture to spin it.</p>
+        <p className="muted" style={{ lineHeight: 1.6, margin: '8px 0 16px' }}>{p.tagline}. {is3D ? 'Hold it and turn it in 3D.' : 'Drag it to spin the product.'}</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn coral small" onClick={() => go({ page: 'design', id })}>Design yours</button>
           <button className="btn ghost small" onClick={() => go({ page: 'product', id })}>Details</button>
@@ -125,7 +134,7 @@ export function Products({ go }: { go: (r: Route) => void }) {
     <main className="wrap" style={{ paddingTop: 44 }}>
       <p className="eyebrow">Shop</p>
       <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', margin: '10px 0 8px' }}>Every product, ready for your design</h1>
-      <p className="muted" style={{ lineHeight: 1.7, maxWidth: 620 }}>Each picture below is live. Drag it to spin the product before you even start designing.</p>
+      <p className="muted" style={{ lineHeight: 1.7, maxWidth: 620 }}>Every product below is live 3D. Hold one and turn it in your hand before you even start designing.</p>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', marginTop: 30 }}>
         {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
       </div>

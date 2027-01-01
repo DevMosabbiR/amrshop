@@ -15,4 +15,8 @@
     display:flex;overflow-x:auto;padding:8px;box-shadow:var(--shadow)}
   .studio-rail-btn{flex:1 0 64px;min-height:54px}
   .press-stage canvas{max-height:62vh}
+  /* Shelf card 3D on phones: a little shorter, sideways drag turns
+     the product, vertical swipe keeps scrolling the page. */
+  .card-3d-stage{height:300px}
+  .card-3d-stage canvas{touch-action:pan-y}
 }
