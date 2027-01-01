@@ -1,5 +1,11 @@
 # AmrShop
 
+> **Copyright (c) 2027 Dev MosabbiR. All rights reserved.**
+> This code is shown for portfolio viewing only. Copying, cloning for use,
+> forking for use, downloading for use, modifying, distributing or selling
+> any part of this project without written permission is prohibited.
+> See `LICENSE`.
+
 AmrShop is a custom print product shop. Customers choose a product, design it in a Canva-like editor, preview the design on the product in full 3D, download a PNG or JPEG preview, and place an order. The admin downloads print-ready SVG files, prepares the product, sends it by courier, and the customer follows the whole journey from their account.
 
 ## Products
