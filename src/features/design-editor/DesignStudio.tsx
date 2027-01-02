@@ -4,7 +4,8 @@
 // left, big true 3D stage in the middle like a printing press table,
 // selected layer controls on the right. On phones the tools become a
 // bottom bar with sheets. Everything is one or two taps away.
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Component, useEffect, useMemo, useRef, useState } from 'react'
+import type { ReactNode } from 'react'
 import type { DesignElement, ProductId, ShapeKind } from '../../lib/shared/types'
 import { taka, uid } from '../../lib/shared/types'
 import { allProducts, catalogueById } from '../products/registry'
@@ -33,6 +34,23 @@ const TOOLS: { id: Tool; label: string; icon: string }[] = [
 ]
 const BUILT_IN = ['mug', 'bottle', 'plate', 'pen']
 
+// If a device cannot run WebGL, the studio stays alive and only the
+// 3D canvas shows a plain message instead of a blank page.
+class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() { return { failed: true } }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div style={{ height: 'min(54vh, 520px)', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
+          <p className="muted">The 3D preview could not start on this device. Your design tools still work, and you can download a preview below.</p>
+        </div>
+      )
+    }
+    return this.props.children
+  }
+}
+
 export default function DesignStudio({ productId, initial, go }: {
   productId: ProductId
   initial?: { color: string; elements: DesignElement[] }
@@ -51,7 +69,7 @@ export default function DesignStudio({ productId, initial, go }: {
     { id: uid(), kind: 'text', text: 'YOUR\nNAME', fontFamily: "'Playfair Display', serif", size: 21, x: 50, y: 50, rotation: -90, color: '#ffffff' },
   ] : [
     { id: uid(), kind: 'text', text: 'Your design', fontFamily: "'Playfair Display', serif", size: 11.5, x: 50, y: 44, rotation: 0, color: productId === 'bottle' ? '#ffffff' : '#23201d' },
-    { id: uid(), kind: 'text', text: 'made by you', fontFamily: "'Caveat', cursive", size: 8, x: 50, y: 64, rotation: 0, color: '#ff6a3d' },
+    { id: uid(), kind: 'text', text: 'made by you', fontFamily: "'Caveat', cursive", size: 8, x: 50, y: 64, rotation: 0, color: '#666666' },
   ]))
   const [selectedId, setSelectedId] = useState<string | null>(null)
   // Demo design: the sample words shown first. They are fully
@@ -519,22 +537,25 @@ export default function DesignStudio({ productId, initial, go }: {
           <div className="preview-stage">
             <span className="preview-badge">3D preview · 360 degrees</span>
             {is3D ? (
-              <LazyProduct3D productId={productId} color={color} elements={elements}
-                showGuide={showGuide} autoRotate={autoRotate} viewCommand={viewCommand}
-                captureRef={captureRef} height={560} />
+              <PreviewBoundary>
+                <LazyProduct3D productId={productId} color={color} elements={elements}
+                  showGuide={showGuide} autoRotate={autoRotate} viewCommand={viewCommand}
+                  captureRef={captureRef} height="min(54vh, 520px)" />
+              </PreviewBoundary>
             ) : (
               <MockupCanvas productId={productId} color={color} elements={elements}
                 angle={angle} onAngle={setAngle} zoom={zoom} showPrintGuide={showGuide} />
             )}
+            {is3D && (
+              <div className="view-controls">
+                {viewBtn('front', 'Front')}{viewBtn('left', 'Left')}{viewBtn('right', 'Right')}
+                {viewBtn('back', 'Back')}{viewBtn('top', 'Top')}
+                {viewBtn('zoomIn', 'Zoom in')}{viewBtn('zoomOut', 'Zoom out')}
+                {viewBtn('reset', 'Reset view')}
+              </div>
+            )}
           </div>
-          {is3D ? (
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
-              {viewBtn('front', 'Front')}{viewBtn('left', 'Left')}{viewBtn('right', 'Right')}
-              {viewBtn('back', 'Back')}{viewBtn('top', 'Top')}
-              {viewBtn('zoomIn', 'Zoom in')}{viewBtn('zoomOut', 'Zoom out')}
-              {viewBtn('reset', 'Reset view')}
-            </div>
-          ) : (
+          {is3D ? null : (
             <>
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
                 {[['Front', 0], ['Side', 90], ['Back', 180], ['Other side', 270]].map(([label, a]) => (

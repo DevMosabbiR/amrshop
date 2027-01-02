@@ -34,7 +34,7 @@ export function makeDesignTexture(
     elements.forEach((el) => drawElement(ctx, el, area, onReady))
     if (showGuide) {
       ctx.save()
-      ctx.strokeStyle = 'rgba(255,106,61,0.95)'
+      ctx.strokeStyle = 'rgba(17,17,17,0.85)'
       ctx.lineWidth = 5
       ctx.setLineDash([22, 16])
       if (isPlate) {

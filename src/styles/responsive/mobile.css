@@ -79,6 +79,8 @@
     display:flex;overflow-x:auto;padding:8px;box-shadow:var(--shadow)}
   .studio-rail-btn{flex:1 0 64px;min-height:54px}
   .preview-stage canvas{max-height:58vh}
+  .view-controls{bottom:8px;padding:6px 8px;border-radius:18px}
+  .view-controls .chip{padding:5px 10px;font-size:12.5px}
   .demo-banner{align-items:flex-start;flex-direction:column}
   .scene-backdrop::after{height:20%}
   .scene-backdrop::before{background-position:center 20%}

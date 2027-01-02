@@ -335,7 +335,7 @@ export function renderMockup(canvas: HTMLCanvasElement, o: RenderOptions) {
 
   if (o.showPrintGuide) {
     ctx.save()
-    ctx.strokeStyle = 'rgba(255,106,61,0.9)'
+    ctx.strokeStyle = 'rgba(17,17,17,0.85)'
     ctx.setLineDash([8, 7]); ctx.lineWidth = 2
     if (photo.shape === 'disc') {
       ctx.beginPath()

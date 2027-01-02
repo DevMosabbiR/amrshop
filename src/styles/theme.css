@@ -8,7 +8,7 @@
   --radius:14px; --shadow:0 10px 30px rgba(0,0,0,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:'Inter','Manrope','Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
   -webkit-font-smoothing:antialiased}
@@ -54,7 +54,7 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0
 .utility-links{display:flex;gap:20px}
 .utility-links button{background:none;border:0;color:#fff;padding:0;font-size:13px}
 .utility-links button:hover{text-decoration:underline}
-.site-header{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
+.site-header{position:sticky;top:-77px;z-index:40;background:#fff;border-bottom:1px solid var(--line)}
 .header-row{display:flex;align-items:center;gap:28px;min-height:76px}
 .logo{background:none;border:0;padding:0;flex:none;font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--ink)}
 .logo span{font-weight:400}
@@ -209,7 +209,7 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0
 .sort-label{display:flex;align-items:center;gap:10px;margin:0}
 .sort-label select{width:auto}
 .shop-layout{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:start}
-.filter-panel{border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:150px}
+.filter-panel{border:1px solid var(--line);border-radius:18px;padding:22px;position:sticky;top:64px}
 .filter-panel h2{font-size:19px;margin-bottom:6px}
 .filter-panel h3{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:22px 0 10px}
 .filter-check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;font-weight:500;
@@ -233,7 +233,7 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0
 .gallery-thumbs img{width:100%;height:110px;object-fit:cover;display:block}
 .gallery-thumbs img.shot-1{transform:scale(1.45);object-position:center 38%}
 .gallery-thumbs img.shot-2{transform:scale(1.9);object-position:center 52%}
-.gallery-thumbs span{display:block;padding:8px 4px}
+.gallery-thumbs span{display:block;padding:8px 4px;color:var(--ink);background:#fff;position:relative;z-index:2}
 .gallery-3d{width:100%;margin-top:14px}
 .gallery-note{text-align:center;font-size:14px;line-height:1.6}
 .detail-info h1{font-size:clamp(34px,4vw,48px);margin:12px 0 14px}
@@ -306,22 +306,22 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0
    black rail, light preview stage. */
 .studio-shell{max-width:1460px;margin:0 auto;padding:18px 18px 8px}
 .studio-topbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#fff;
-  border:1px solid var(--line);border-radius:16px;padding:12px 16px;position:sticky;top:132px;z-index:20}
+  border:1px solid var(--line);border-radius:16px;padding:12px 16px}
 .studio-switcher{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
 .studio-layout{display:grid;gap:16px;margin-top:16px;align-items:start;
   grid-template-columns:92px 320px minmax(0,1fr) 300px}
-.studio-rail{display:grid;gap:6px;position:sticky;top:214px;background:#111;border-radius:18px;padding:10px 8px}
+.studio-rail{display:grid;gap:6px;position:sticky;top:64px;background:#111;border-radius:18px;padding:10px 8px}
 .studio-rail-btn{display:grid;justify-items:center;gap:3px;border:0;background:transparent;color:#cccccc;
   border-radius:12px;padding:11px 2px;font-size:12px;font-weight:600;min-height:58px}
 .studio-rail-btn:hover{background:rgba(255,255,255,.12);color:#fff}
 .studio-rail-btn.on{background:#fff;color:#111}
 .studio-rail-icon{font-size:19px;line-height:1;font-weight:800}
 .studio-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;
-  position:sticky;top:214px;max-height:calc(100vh - 230px);overflow-y:auto}
+  position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto}
 .studio-panel-title{font-size:19px;margin:0 0 12px}
 .studio-stage{min-width:0}
 .studio-inspector{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;
-  position:sticky;top:214px;max-height:calc(100vh - 230px);overflow-y:auto}
+  position:sticky;top:64px;max-height:calc(100vh - 80px);overflow-y:auto}
 .preview-stage{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fafafa}
 .preview-badge{position:absolute;top:14px;left:14px;z-index:3;background:#111;color:#fff;
   font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
@@ -340,21 +340,30 @@ label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin:0 0
 .scene-backdrop{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .scene-backdrop::before{content:"";position:absolute;inset:-12%;
   background-size:cover;background-position:center 26%;
-  filter:blur(24px) saturate(1.12) brightness(1.06);transform:scale(1.25)}
+  filter:blur(24px) grayscale(1) brightness(1.14);transform:scale(1.25)}
 .scene-bottle .scene-backdrop::before{background-image:url('/products/bottle/mockup.webp')}
 .scene-mug .scene-backdrop::before{background-image:url('/products/mug/mockup.webp')}
 .scene-plate .scene-backdrop::before{background-image:url('/products/plate/mockup.webp')}
 .scene-pen .scene-backdrop::before{background-image:url('/products/pen/mockup.webp')}
 .scene-backdrop::after{content:"";position:absolute;left:0;right:0;bottom:0;height:25%;
   background:
-    repeating-linear-gradient(90deg,rgba(70,45,20,.16) 0 3px,transparent 3px 7px),
-    repeating-linear-gradient(0deg,rgba(70,45,20,.14) 0 3px,transparent 3px 7px),
-    linear-gradient(180deg,#d9bd8f,#c8a66f);
+    repeating-linear-gradient(90deg,rgba(0,0,0,.10) 0 3px,transparent 3px 7px),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 3px,transparent 3px 7px),
+    linear-gradient(180deg,#e8e8e8,#d4d4d4);
   box-shadow:0 -18px 34px rgba(255,255,255,.55) inset;
   transform:perspective(420px) rotateX(38deg);transform-origin:bottom}
 .scene-bottle .scene-backdrop::after{height:28%;
   background:
-    repeating-linear-gradient(90deg,rgba(40,8,8,.28) 0 3px,transparent 3px 7px),
-    repeating-linear-gradient(0deg,rgba(255,226,190,.16) 0 3px,transparent 3px 7px),
-    linear-gradient(180deg,#c62f22 0%,#a81f16 62%,#7e150e 100%);
+    repeating-linear-gradient(90deg,rgba(0,0,0,.14) 0 3px,transparent 3px 7px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 3px,transparent 3px 7px),
+    linear-gradient(180deg,#dedede 0%,#c9c9c9 62%,#b5b5b5 100%);
   transform:perspective(420px) rotateX(38deg);transform-origin:bottom}
+
+/* View and zoom controls float at the bottom of the 3D canvas so
+   they are always visible without scrolling. */
+.view-controls{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;z-index:4;
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 24px);
+  background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:22px;
+  padding:7px 9px;box-shadow:0 8px 24px rgba(0,0,0,.10)}
+.detail-info,.detail-option{scroll-margin-top:64px}
+.view-controls .chip{padding:6px 11px;font-size:13px}
