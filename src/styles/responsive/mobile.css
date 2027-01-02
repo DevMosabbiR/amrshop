@@ -55,7 +55,7 @@
   .shop-layout{grid-template-columns:1fr;gap:22px}
   .filter-panel{position:static;padding:18px}
   .detail-layout{grid-template-columns:1fr;gap:30px}
-  .gallery-thumbs img{height:84px}
+  .gallery-thumb-img{height:84px}
   .detail-actions .btn{flex:1}
   .detail-points li{flex-direction:column;gap:3px}
   .detail-points span{text-align:left}

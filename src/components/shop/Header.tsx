@@ -13,6 +13,20 @@ export type Route =
   | { page: 'cart' } | { page: 'checkout' } | { page: 'account'; tab?: string }
   | { page: 'admin' } | { page: 'confirmation'; orderId: string }
 
+
+// Plain black cart icon drawn as lines, so it never renders as a
+// pale blue emoji on any device.
+function CartIcon() {
+  return (
+    <svg className="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="9" cy="20" r="1.6" />
+      <circle cx="17" cy="20" r="1.6" />
+      <path d="M3 3h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6" />
+    </svg>
+  )
+}
+
 const CATEGORIES: [string, Route][] = [
   ['Mugs', { page: 'products', query: 'mug' }],
   ['Bottles', { page: 'products', query: 'bottle' }],
@@ -79,7 +93,7 @@ export function Header({ go, route }: { go: (r: Route) => void; route: Route }) 
               <span aria-hidden="true">♡</span>Saved
             </button>
             <button className="header-action" onClick={() => go({ page: 'cart' })}>
-              <span aria-hidden="true">🛒</span>Cart
+              <CartIcon />Cart
               {count ? <em className="cart-count">{count}</em> : null}
             </button>
           </nav>
@@ -176,7 +190,7 @@ export function MobileBottomBar({ go, route }: { go: (r: Route) => void; route: 
       {item('Shop', '▦', { page: 'products' }, route.page === 'products' || route.page === 'product')}
       {item('Design', '✎', { page: 'design', id: 'mug' }, route.page === 'design')}
       <button onClick={() => go({ page: 'cart' })} className={route.page === 'cart' ? 'bottom-bar-item on' : 'bottom-bar-item'}>
-        <span aria-hidden="true">🛒</span>Cart{count ? <em className="cart-count">{count}</em> : null}
+        <CartIcon />Cart{count ? <em className="cart-count">{count}</em> : null}
       </button>
       {item('Account', '◎', { page: 'account' }, route.page === 'account')}
     </nav>

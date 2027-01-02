@@ -3,12 +3,13 @@
 // Customer shop pages, marketplace style. Product cards, gallery and
 // cart use light WebP photos only. The 3D preview lives in the design
 // studio, reached from Personalize or View in 3D.
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { allProducts, catalogueById } from '../features/products/registry'
 import { store } from '../lib/storage/local-store'
 import { taka, uid, type DesignElement, type ProductId } from '../lib/shared/types'
 import { Empty, Qty, useStoreVersion } from '../components/ui/ui'
 import type { Route } from '../components/shop/Header'
+import { preloadStudio, preloadStudioProps } from '../features/design-editor/preload-studio'
 
 const sample = (text: string, font: string, color = '#111111', size = 12): DesignElement[] => [
   { id: 's1', kind: 'text', text, fontFamily: `'${font}', serif`, size, x: 50, y: 46, rotation: 0, color },
@@ -54,7 +55,7 @@ export function ProductCard({ id, go, tag }: { id: ProductId; go: (r: Route) => 
           <span className="product-card-meta">Ready in about {p.deliveryDays} days</span>
         </div>
         <div className="product-card-actions">
-          <button className="btn primary" onClick={() => go({ page: 'design', id })}>Personalise</button>
+          <button className="btn primary" {...preloadStudioProps} onClick={() => go({ page: 'design', id })}>Personalise</button>
           <button className="btn ghost" onClick={() => go({ page: 'product', id })}>Details</button>
         </div>
       </div>
@@ -159,6 +160,7 @@ export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => voi
   const [shot, setShot] = useState(0)
   const shots = ['Full view', 'Close view', 'Print area']
   const related = allProducts().filter((x) => x.id !== id).slice(0, 4)
+  useEffect(() => { preloadStudio() }, [])
   return (
     <main className="wrap detail-page">
       <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -178,12 +180,14 @@ export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => voi
           <div className="gallery-thumbs">
             {shots.map((label, i) => (
               <button key={label} className={shot === i ? 'on' : ''} onClick={() => setShot(i)} aria-label={label}>
-                <img src={p.image} alt="" width={160} height={200} loading="lazy" decoding="async" className={`shot-${i}`} />
-                <span>{label}</span>
+                <span className="gallery-thumb-img">
+                  <img src={p.image} alt="" width={160} height={200} loading="lazy" decoding="async" className={`shot-${i}`} />
+                </span>
+                <span className="gallery-thumb-caption">{label}</span>
               </button>
             ))}
           </div>
-          <button className="btn ghost gallery-3d" onClick={() => go({ page: 'design', id })}>
+          <button className="btn ghost gallery-3d" {...preloadStudioProps} onClick={() => go({ page: 'design', id })}>
             View in 3D preview
           </button>
           <p className="muted gallery-note">
@@ -216,10 +220,10 @@ export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => voi
             <Qty value={qty} onChange={setQty} />
           </div>
           <div className="detail-actions">
-            <button className="btn primary big" onClick={() => go({ page: 'design', id })}>
+            <button className="btn primary big" {...preloadStudioProps} onClick={() => go({ page: 'design', id })}>
               Personalise this {p.name.split(' ').pop()?.toLowerCase()}
             </button>
-            <button className="btn ghost big" onClick={() => go({ page: 'design', id, blank: true })}>
+            <button className="btn ghost big" {...preloadStudioProps} onClick={() => go({ page: 'design', id, blank: true })}>
               Start blank
             </button>
           </div>

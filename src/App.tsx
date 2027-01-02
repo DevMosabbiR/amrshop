@@ -7,10 +7,10 @@ import { Header, Footer, MobileBottomBar, type Route } from './components/shop/H
 import { Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
 import Home from './pages/home'
 import Account from './pages/account'
+import StudioRoute, { StudioLoading } from './features/design-editor/StudioRoute'
 // Studio and admin load on demand, so shop pages stay light and
 // never download the 3D preview code.
 const Admin = lazy(() => import('./pages/admin'))
-const DesignStudio = lazy(() => import('./features/design-editor/DesignStudio'))
 import { store } from './lib/storage/local-store'
 import type { ProductId } from './lib/shared/types'
 
@@ -26,7 +26,7 @@ export default function App() {
     case 'design': {
       const saved = route.designId ? store.designs().find((d) => d.id === route.designId) : undefined
       body = (
-        <DesignStudio
+        <StudioRoute
           key={route.id + (route.designId ?? '') + (route.blank ? 'blank' : '')}
           productId={route.id as ProductId}
           initial={saved ? { color: saved.productColor, elements: saved.elements } : route.blank ? { color: '', elements: [] } : undefined}
@@ -45,7 +45,7 @@ export default function App() {
   return (
     <>
       <Header go={go} route={route} />
-      <Suspense fallback={<main className="wrap page-top"><p className="muted">Loading</p></main>}>{body}</Suspense>
+      <Suspense fallback={<StudioLoading label="Opening AmrShop" />}>{body}</Suspense>
       <Footer go={go} />
       {route.page !== 'admin' && route.page !== 'design' ? <MobileBottomBar go={go} route={route} /> : null}
     </>

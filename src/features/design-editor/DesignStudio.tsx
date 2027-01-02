@@ -43,7 +43,10 @@ class PreviewBoundary extends Component<{ children: ReactNode }, { failed: boole
     if (this.state.failed) {
       return (
         <div style={{ height: 'min(54vh, 520px)', display: 'grid', placeItems: 'center', padding: 24, textAlign: 'center' }}>
-          <p className="muted">The 3D preview could not start on this device. Your design tools still work, and you can download a preview below.</p>
+          <div>
+            <p className="muted">The 3D preview could not start on this device. Your design tools still work, and you can download a preview below.</p>
+            <button className="btn primary small" onClick={() => this.setState({ failed: false })}>Try again</button>
+          </div>
         </div>
       )
     }
@@ -263,7 +266,7 @@ export default function DesignStudio({ productId, initial, go }: {
             </div>
           )}
           <div style={{ display: 'grid', gap: 10 }}>
-            <button className="btn primary" style={{ justifyContent: 'center' }} onClick={() => addText({ text: 'Your headline', size: 18, bold: true })}>Add a heading</button>
+            <button className="btn primary" style={{ justifyContent: 'center' }} onClick={() => addText({ text: 'Your headline', size: 13.5, bold: true })}>Add a heading</button>
             <button className="btn ghost" style={{ justifyContent: 'center' }} onClick={() => addText()}>Add body text</button>
             <button className="btn ghost" style={{ justifyContent: 'center', fontFamily: "'Caveat', cursive", fontSize: 20 }}
               onClick={() => addText({ text: 'with love', fontFamily: "'Caveat', cursive", size: 14, color: '#ff6a3d' })}>Add handwriting</button>
