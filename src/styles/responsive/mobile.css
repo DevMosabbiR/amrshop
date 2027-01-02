@@ -1,92 +1,96 @@
 /* AmrShop mobile responsive styles. Phone layout changes live ONLY
    in this file. When Dev asks to work on the mobile responsive
    version, this is the file to touch, nothing else. */
-@media(max-width:760px){.wrap{padding:0 16px}}
 @media(max-width:760px){
+  .wrap{padding:0 16px}
+  body{padding-bottom:76px}
+
+  /* Header: logo and actions on top, search full width below */
+  .utility-row{justify-content:center;text-align:center}
+  .utility-links{display:none}
+  .header-row{flex-wrap:wrap;gap:10px 14px;min-height:0;padding-top:12px;padding-bottom:12px}
+  .logo{font-size:26px}
+  .header-actions{margin-left:auto}
+  .header-action{padding:6px 8px;font-size:12px}
+  .header-action span{font-size:19px}
+  .site-search{order:3;flex-basis:100%;max-width:none}
+  .site-search .search-category{display:none}
+  .site-search input{padding:11px 14px}
+  .category-nav button{padding:11px 13px;font-size:14.5px}
+
+  /* Home */
+  .hero{grid-template-columns:1fr;gap:30px;padding-top:36px;padding-bottom:40px}
+  .hero-copy h1{font-size:40px}
+  .hero-sub{font-size:16.5px}
+  .hero-ctas .btn{flex:1;padding:14px 16px}
+  .hero-grid{gap:10px}
+  .hero-tile-label{left:10px;bottom:10px;font-size:12.5px;padding:6px 11px}
+  .offer-row{justify-content:flex-start;gap:8px 18px;font-size:13px}
+  .section{margin-top:56px}
+  .section-head{align-items:flex-start;flex-direction:column;gap:12px}
+  .occasion-grid,.template-row{grid-template-columns:repeat(2,1fr);gap:12px}
+  .occasion-label{padding:34px 14px 12px}
+  .occasion-label strong{font-size:16px}
+  .shelf-grid,.shop-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .product-card-body{padding:13px}
+  .product-name{font-size:15.5px}
+  .product-card-sub{display:none}
+  .product-card-price{flex-direction:column;align-items:flex-start;gap:2px}
+  .product-card-actions{flex-direction:column;gap:7px}
+  .product-card-actions .btn{width:100%;padding:10px 8px;font-size:14px}
+  .product-badge{top:10px;left:10px;font-size:11px;padding:5px 9px}
+  .create-banner,.final-cta{grid-template-columns:1fr}
+  .create-banner-photo,.final-cta-photo{min-height:260px;order:-1}
+  .template-overlay{font-size:18px}
+  .section-band{margin-top:56px;padding:48px 0}
+  .steps-grid{grid-template-columns:1fr}
+  .trust-strip{grid-template-columns:1fr;margin-top:56px}
+  .trust-item + .trust-item{border-left:0;border-top:1px solid var(--line)}
+  .journey{grid-template-columns:1fr;gap:26px}
+  .footer-grid{grid-template-columns:1fr 1fr;padding:48px 16px 32px;gap:30px}
+  .footer-bottom-row{padding:16px}
+
+  /* Shop and detail */
+  .shop-head{align-items:flex-start;flex-direction:column}
+  .shop-layout{grid-template-columns:1fr;gap:22px}
+  .filter-panel{position:static;padding:18px}
+  .detail-layout{grid-template-columns:1fr;gap:30px}
+  .gallery-thumbs img{height:84px}
+  .detail-actions .btn{flex:1}
+  .detail-points li{flex-direction:column;gap:3px}
+  .detail-points span{text-align:left}
+
+  /* Cart and checkout */
+  .cart-item{grid-template-columns:84px 1fr;gap:14px}
+  .cart-thumb{width:84px;height:102px}
+  .cart-item-side{grid-column:2;text-align:left;justify-items:start;display:flex;align-items:center;gap:14px}
+  .checkout-layout{grid-template-columns:1fr}
+  .form-card{padding:22px}
+
+  /* Studio: stage first, tools as a bottom bar */
   .studio-shell{padding:12px 12px 96px}
-  .studio-topbar{top:70px}
+  .studio-topbar{top:118px}
   .studio-layout{display:flex;flex-direction:column}
   .studio-stage{order:1;width:100%}
   .studio-panel{order:2;width:100%}
   .studio-inspector{order:3;width:100%}
-  .studio-stage{margin-top:12px}
   .studio-panel,.studio-inspector{position:static;max-height:none;margin-top:12px}
   .studio-rail{position:fixed;left:10px;right:10px;bottom:10px;top:auto;z-index:50;
     display:flex;overflow-x:auto;padding:8px;box-shadow:var(--shadow)}
   .studio-rail-btn{flex:1 0 64px;min-height:54px}
-  .press-stage canvas{max-height:62vh}
-  /* Shelf card 3D on phones: a little shorter, sideways drag turns
-     the product, vertical swipe keeps scrolling the page. */
-  .card-3d-stage{height:300px}
-  .card-3d-stage canvas{touch-action:pan-y}
-}
-
-/* Premium landing on phones. Mobile only, this file only.
-   When Dev asks for the mobile responsive version, touch only here. */
-@media(max-width:760px){
-  .announce-bar{font-size:12.5px;padding:8px 12px}
-  .announce-dot{display:none}
-  .announce-bar span{display:block}
-  .header-row{min-height:62px;gap:10px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-  .logo-word{font-size:23px}
-  .logo-mark{width:35px;height:35px;font-size:19px}
-  .site-nav{margin-left:0;width:100%;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
-  .nav-link{white-space:nowrap;padding:8px 9px;font-size:14.5px}
-  .cart-btn{margin-left:auto;white-space:nowrap}
-  .hero{grid-template-columns:1fr;padding-top:34px;gap:26px}
-  .hero-copy h1{font-size:41px}
-  .hero-sub{font-size:16.5px}
-  .hero-ctas .btn{flex:1;justify-content:center}
-  .hero-stage canvas{max-height:56vh}
-  .trust-strip{grid-template-columns:1fr;margin-top:44px}
-  .trust-item + .trust-item{border-left:0;border-top:1px solid var(--line)}
-  .section{margin-top:60px}
-  .section-head{align-items:flex-start;flex-direction:column}
-  .shelf-grid{grid-template-columns:1fr}
-  .category-row{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
-  .category-chip{white-space:nowrap}
-  .section-band{margin-top:60px;padding:48px 0}
-  .steps-grid{grid-template-columns:1fr}
-  .template-banner,.final-cta,.journey{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr 1fr;padding:46px 16px 30px}
+  .preview-stage canvas{max-height:58vh}
   .demo-banner{align-items:flex-start;flex-direction:column}
-}
-@media(max-width:760px){
-  .announce-bar .announce-dot{display:none}
-  .site-nav{flex-wrap:wrap;overflow:visible;scrollbar-width:none}
-  .site-nav::-webkit-scrollbar{display:none}
-  .nav-link{font-size:14px;padding:7px 8px}
-  .cart-btn{margin-left:auto}
-}
-
-/* Lifestyle scene on phones: keep the mat low so the product
-   stands tall in the frame like the reference photo. */
-@media(max-width:760px){
   .scene-backdrop::after{height:20%}
   .scene-backdrop::before{background-position:center 20%}
-}
 
-/* Ecommerce shopfront on phones: collage behind a readable hero,
-   best sellers in two columns, sticky shop bottom bar. */
-@media(max-width:760px){
-  .shop-hero .hero{padding-top:30px;padding-bottom:38px}
-  .hero-collage-track img{width:230px}
-  .hero-collage-shade{background:
-    linear-gradient(180deg,rgba(255,248,236,.96) 0%,rgba(255,248,236,.9) 52%,rgba(255,248,236,.62) 100%)}
-  .hero-search{max-width:none}
-  .hero-search button{padding:12px 14px}
-  .best-row{grid-template-columns:repeat(2,1fr);gap:14px}
-  .best-photo img{height:170px}
-  .best-body{padding:13px 14px 15px}
-  .recent-card{width:180px}
-  .recent-card img{height:170px}
-  body{padding-bottom:74px}
+  /* Sticky shop bottom bar */
   .mobile-bottom-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;
-    display:flex;background:rgba(35,32,29,.96);border-radius:18px;padding:8px;
-    box-shadow:0 18px 44px rgba(35,32,29,.35)}
+    display:flex;background:#111;border-radius:18px;padding:8px;
+    box-shadow:0 18px 44px rgba(0,0,0,.32)}
   .bottom-bar-item{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:transparent;
-    color:#e9dcc8;font-size:12px;font-weight:700;padding:7px 2px;border-radius:12px;position:relative}
+    color:#bbbbbb;font-size:12px;font-weight:700;padding:7px 2px;border-radius:12px;position:relative}
   .bottom-bar-item span{font-size:18px;line-height:1}
-  .bottom-bar-item.on{background:var(--coral);color:#fff}
-  .bottom-bar-item .cart-count{position:absolute;top:2px;right:calc(50% - 24px);font-style:normal}
+  .bottom-bar-item.on{background:#fff;color:#111}
+  .bottom-bar-item .cart-count{position:absolute;top:2px;right:calc(50% - 24px);background:#fff;color:#111}
+  .bottom-bar-item.on .cart-count{background:#111;color:#fff}
 }

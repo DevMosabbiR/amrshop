@@ -18,6 +18,7 @@ export interface CatalogueProduct {
   colors: { name: string; hex: string }[]
   printSize: string
   deliveryDays: number
+  image: string
   adminAdded?: boolean
 }
 
@@ -49,13 +50,16 @@ export function allProducts(): CatalogueProduct[] {
     colors: [{ name: 'As pictured', hex: '#ffffff' }],
     printSize: 'Print area set by the shop',
     deliveryDays: 4,
+    image: p.photos.front,
     adminAdded: true,
   }))
-  return [...PRODUCTS, ...added]
+  const builtIn = PRODUCTS.map((p) => ({ ...p, image: `/products/${p.id}/mockup.webp` }))
+  return [...builtIn, ...added]
 }
 
 export function catalogueById(id: ProductId): CatalogueProduct {
-  return allProducts().find((p) => p.id === id) ?? PRODUCTS[0]
+  const all = allProducts()
+  return all.find((p) => p.id === id) ?? all[0]
 }
 
 export function photoMockupFor(id: ProductId): PhotoMockup {

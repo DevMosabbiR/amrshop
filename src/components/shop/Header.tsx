@@ -1,7 +1,8 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Customer shop header and footer. User side only: shop, studio,
-// tracking, account and cart. The footer carries the AmrShop name only.
+// Customer shop header and footer, marketplace style: thin utility
+// bar, logo, large search with category, account and cart, then a
+// category nav row. User side only, no admin entry anywhere.
 import { useState } from 'react'
 import { cartCount, useStoreVersion } from '../ui/ui'
 
@@ -12,51 +13,90 @@ export type Route =
   | { page: 'cart' } | { page: 'checkout' } | { page: 'account'; tab?: string }
   | { page: 'admin' } | { page: 'confirmation'; orderId: string }
 
+const CATEGORIES: [string, Route][] = [
+  ['Mugs', { page: 'products', query: 'mug' }],
+  ['Bottles', { page: 'products', query: 'bottle' }],
+  ['Plates', { page: 'products', query: 'plate' }],
+  ['Pens', { page: 'products', query: 'pen' }],
+  ['Gifts', { page: 'products' }],
+  ['Corporate', { page: 'product', id: 'pen' }],
+  ['Templates', { page: 'design', id: 'mug' }],
+  ['Design your own', { page: 'design', id: 'mug', blank: true }],
+]
+
 export function Header({ go, route }: { go: (r: Route) => void; route: Route }) {
   useStoreVersion()
   const [query, setQuery] = useState('')
+  const [category, setCategory] = useState('')
   const count = cartCount()
-  const link = (label: string, r: Route, active: boolean) => (
-    <button key={label} onClick={() => go(r)} className={active ? 'nav-link on' : 'nav-link'}>
-      {label}
-    </button>
-  )
+  const search = (e: React.FormEvent) => {
+    e.preventDefault()
+    go({ page: 'products', query: query.trim() || category })
+  }
   return (
     <>
-      <div className="announce-bar">
-        <span>Custom print, checked by hand before printing</span>
-        <span className="announce-dot" aria-hidden="true">·</span>
-        <span>Cash on delivery across Bangladesh</span>
+      <div className="utility-bar">
+        <div className="wrap utility-row">
+          <span>Cash on delivery across Bangladesh</span>
+          <span className="utility-links">
+            <button onClick={() => go({ page: 'account', tab: 'tracking' })}>Track order</button>
+            <button onClick={() => go({ page: 'products' })}>Sell your design</button>
+            <button onClick={() => go({ page: 'account' })}>Help</button>
+          </span>
+        </div>
       </div>
       <header className="site-header">
         <div className="wrap header-row">
           <button className="logo" onClick={() => go({ page: 'home' })} aria-label="AmrShop home">
-            <span className="logo-mark">A</span>
-            <span className="logo-word">Amr<em>Shop</em></span>
+            Amr<span>Shop</span>
           </button>
-          <form
-            className="site-search"
-            onSubmit={(e) => { e.preventDefault(); go({ page: 'products', query: query.trim() }) }}
-          >
-            <span aria-hidden="true" className="search-icon">⌕</span>
+          <form className="site-search" onSubmit={search} role="search">
+            <select
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+              aria-label="Search category"
+              className="search-category"
+            >
+              <option value="">All products</option>
+              <option value="mug">Mugs</option>
+              <option value="bottle">Bottles</option>
+              <option value="plate">Plates</option>
+              <option value="pen">Pens</option>
+            </select>
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search mug, bottle, plate, pen"
+              placeholder="Search for mugs, bottles, gifts and more"
               aria-label="Search products"
             />
-            <button type="submit">Search</button>
+            <button type="submit" aria-label="Search">⌕</button>
           </form>
-          <nav className="site-nav" aria-label="Shop">
-            {link('Shop', { page: 'products' }, route.page === 'products' || route.page === 'product')}
-            {link('Design studio', { page: 'design', id: 'mug' }, route.page === 'design')}
-            {link('Track order', { page: 'account', tab: 'tracking' }, route.page === 'account')}
-            {link('My account', { page: 'account' }, route.page === 'account')}
-            <button className="btn coral small cart-btn" onClick={() => go({ page: 'cart' })}>
-              Cart{count ? <span className="cart-count">{count}</span> : null}
+          <nav className="header-actions" aria-label="Account and cart">
+            <button className="header-action" onClick={() => go({ page: 'account' })}>
+              <span aria-hidden="true">◎</span>Account
+            </button>
+            <button className="header-action" onClick={() => go({ page: 'account', tab: 'designs' })}>
+              <span aria-hidden="true">♡</span>Saved
+            </button>
+            <button className="header-action" onClick={() => go({ page: 'cart' })}>
+              <span aria-hidden="true">🛒</span>Cart
+              {count ? <em className="cart-count">{count}</em> : null}
             </button>
           </nav>
         </div>
+        <nav className="category-nav" aria-label="Product categories">
+          <div className="wrap category-nav-row">
+            {CATEGORIES.map(([label, r]) => (
+              <button
+                key={label}
+                className={route.page === 'products' && route.query && label.toLowerCase().startsWith(route.query) ? 'on' : ''}
+                onClick={() => go(r)}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </nav>
       </header>
     </>
   )
@@ -75,25 +115,25 @@ export function Footer({ go }: { go: (r: Route) => void }) {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <div className="logo-word footer-logo">Amr<em>Shop</em></div>
+          <div className="logo footer-logo">Amr<span>Shop</span></div>
           <p className="footer-text">
-            A custom print shop for mugs, bottles, plates and pens.
-            Design yours, see it in true 3D, and we print and courier it to your door.
+            Personalised mugs, bottles, plates and pens, designed by you
+            and printed with care in Bangladesh.
           </p>
           <div className="pay-row" aria-label="Payment methods">
             <span>bKash</span><span>Nagad</span><span>Cash on delivery</span>
           </div>
         </div>
         {col('Shop', [
-          ['Ceramic Mug', { page: 'product', id: 'mug' }],
-          ['Steel Bottle', { page: 'product', id: 'bottle' }],
-          ['Ceramic Plate', { page: 'product', id: 'plate' }],
-          ['Metal Pen', { page: 'product', id: 'pen' }],
+          ['Mugs', { page: 'products', query: 'mug' }],
+          ['Bottles', { page: 'products', query: 'bottle' }],
+          ['Plates', { page: 'products', query: 'plate' }],
+          ['Pens', { page: 'products', query: 'pen' }],
           ['All products', { page: 'products' }],
         ])}
-        {col('Design', [
-          ['Open design studio', { page: 'design', id: 'mug' }],
-          ['Start with a blank mug', { page: 'design', id: 'mug', blank: true }],
+        {col('Create', [
+          ['Design your own', { page: 'design', id: 'mug', blank: true }],
+          ['Start from a template', { page: 'design', id: 'mug' }],
           ['My saved designs', { page: 'account', tab: 'designs' }],
         ])}
         {col('Your orders', [
@@ -105,8 +145,8 @@ export function Footer({ go }: { go: (r: Route) => void }) {
         <div>
           <h4 className="footer-title">Print promise</h4>
           <p className="footer-text">
-            Every design is checked by hand before printing. If your photo is too small
-            or blurry for a clean print, we tell you before we print.
+            Every design is checked by hand before printing. If your photo
+            is too small for a clean print, we tell you before we print.
           </p>
         </div>
       </div>
@@ -120,9 +160,8 @@ export function Footer({ go }: { go: (r: Route) => void }) {
   )
 }
 
-// Sticky shop bar for phones, like a real store app: shop, design,
-// cart and tracking always one thumb tap away. Hidden on desktop in
-// theme.css, shown only by responsive/mobile.css.
+// Sticky shop bar for phones. Hidden on desktop in theme.css,
+// shown only by responsive/mobile.css.
 export function MobileBottomBar({ go, route }: { go: (r: Route) => void; route: Route }) {
   useStoreVersion()
   const count = cartCount()
@@ -133,12 +172,13 @@ export function MobileBottomBar({ go, route }: { go: (r: Route) => void; route: 
   )
   return (
     <nav className="mobile-bottom-bar" aria-label="Shop quick actions">
+      {item('Home', '⌂', { page: 'home' }, route.page === 'home')}
       {item('Shop', '▦', { page: 'products' }, route.page === 'products' || route.page === 'product')}
       {item('Design', '✎', { page: 'design', id: 'mug' }, route.page === 'design')}
       <button onClick={() => go({ page: 'cart' })} className={route.page === 'cart' ? 'bottom-bar-item on' : 'bottom-bar-item'}>
         <span aria-hidden="true">🛒</span>Cart{count ? <em className="cart-count">{count}</em> : null}
       </button>
-      {item('Track', '◎', { page: 'account', tab: 'tracking' }, route.page === 'account')}
+      {item('Account', '◎', { page: 'account' }, route.page === 'account')}
     </nav>
   )
 }

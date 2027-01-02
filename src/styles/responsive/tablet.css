@@ -7,20 +7,25 @@
   .studio-stage{grid-column:2;order:2}
   .studio-inspector{grid-column:3;grid-row:1/span 2}
   .studio-rail{grid-row:1/span 2}
+  .studio-topbar{top:124px}
+  .studio-rail,.studio-panel,.studio-inspector{top:206px}
 }
-
-/* Premium landing on tablet. Tablet only, this file only. */
 @media(max-width:1080px){
-  .shelf-grid{grid-template-columns:repeat(2,1fr)}
+  .shelf-grid,.occasion-grid,.template-row{grid-template-columns:repeat(2,1fr)}
+  .shop-grid{grid-template-columns:repeat(2,1fr)}
   .trust-strip{grid-template-columns:repeat(2,1fr)}
   .trust-item:nth-child(3){border-left:0}
   .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
   .footer-grid{grid-template-columns:1fr 1fr 1fr}
-  .site-search{max-width:300px}
+  .header-action{padding:8px 8px}
 }
 @media(max-width:900px){
-  .hero{grid-template-columns:1fr}
-  .template-banner,.final-cta,.journey{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:44px;padding-bottom:48px}
+  .create-banner,.final-cta,.journey,.detail-layout,.checkout-layout{grid-template-columns:1fr}
+  .create-banner-photo,.final-cta-photo{min-height:300px}
   .steps-grid{grid-template-columns:1fr}
-  .site-search{display:none}
+  .shop-layout{grid-template-columns:1fr}
+  .filter-panel{position:static}
+  .site-search .search-category{display:none}
+  .header-actions .header-action:nth-child(2){display:none}
 }

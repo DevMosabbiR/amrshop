@@ -4,7 +4,7 @@
 // left, big true 3D stage in the middle like a printing press table,
 // selected layer controls on the right. On phones the tools become a
 // bottom bar with sheets. Everything is one or two taps away.
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { DesignElement, ProductId, ShapeKind } from '../../lib/shared/types'
 import { taka, uid } from '../../lib/shared/types'
 import { allProducts, catalogueById } from '../products/registry'
@@ -17,6 +17,7 @@ import { TEMPLATES } from './templates'
 import { removeBackground } from './uploads/background-remove'
 import { store } from '../../lib/storage/local-store'
 import { Qty } from '../../components/ui/ui'
+import { loadStudioFonts } from './fonts/load-fonts'
 import type { Route } from '../../components/shop/Header'
 
 const PALETTE = ['#23201d', '#ffffff', '#ff6a3d', '#e8501f', '#c9a45c', '#2e5e4e', '#27354d', '#7a4a7e', '#b03060', '#1f7a8c']
@@ -37,6 +38,7 @@ export default function DesignStudio({ productId, initial, go }: {
   initial?: { color: string; elements: DesignElement[] }
   go: (r: Route) => void
 }) {
+  useEffect(() => { loadStudioFonts() }, [])
   const product = catalogueById(productId)
   const is3D = BUILT_IN.includes(productId)
   const [color, setColor] = useState(initial?.color || product.colors[0].hex)
@@ -237,13 +239,13 @@ export default function DesignStudio({ productId, initial, go }: {
                 onChange={(e) => setDemoWords(e.target.value)}
                 onKeyDown={(e) => e.key === 'Enter' && replaceDemo()} />
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
-                <button className="btn coral small" onClick={replaceDemo}>Replace demo text</button>
+                <button className="btn primary small" onClick={replaceDemo}>Replace demo text</button>
                 <button className="btn ghost small" onClick={startBlank}>Remove demo design</button>
               </div>
             </div>
           )}
           <div style={{ display: 'grid', gap: 10 }}>
-            <button className="btn coral" style={{ justifyContent: 'center' }} onClick={() => addText({ text: 'Your headline', size: 18, bold: true })}>Add a heading</button>
+            <button className="btn primary" style={{ justifyContent: 'center' }} onClick={() => addText({ text: 'Your headline', size: 18, bold: true })}>Add a heading</button>
             <button className="btn ghost" style={{ justifyContent: 'center' }} onClick={() => addText()}>Add body text</button>
             <button className="btn ghost" style={{ justifyContent: 'center', fontFamily: "'Caveat', cursive", fontSize: 20 }}
               onClick={() => addText({ text: 'with love', fontFamily: "'Caveat', cursive", size: 14, color: '#ff6a3d' })}>Add handwriting</button>
@@ -256,7 +258,7 @@ export default function DesignStudio({ productId, initial, go }: {
           <h3 className="studio-panel-title">Your photos and logos</h3>
           <input ref={fileRef} type="file" accept="image/*" style={{ display: 'none' }}
             onChange={(e) => e.target.files?.[0] && onUpload(e.target.files[0])} />
-          <button className="btn coral" style={{ width: '100%', justifyContent: 'center' }} onClick={() => fileRef.current?.click()}>
+          <button className="btn primary" style={{ width: '100%', justifyContent: 'center' }} onClick={() => fileRef.current?.click()}>
             Upload photo or logo
           </button>
           <div className="bg-remove-card">
@@ -287,7 +289,7 @@ export default function DesignStudio({ productId, initial, go }: {
               <strong>Background remover</strong>
               {slider('Strength', bgTolerance, 0, 100, setBgTolerance)}
               <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12 }}>
-                <button className="btn coral small" disabled={bgBusy} onClick={() => runBgRemove(false)}>
+                <button className="btn primary small" disabled={bgBusy} onClick={() => runBgRemove(false)}>
                   {bgBusy ? 'Removing' : 'Preview removal'}
                 </button>
                 <button className="btn ghost small" disabled={bgBusy} onClick={() => runBgRemove(true)}>Remove white only</button>
@@ -297,7 +299,7 @@ export default function DesignStudio({ productId, initial, go }: {
                   <img src={bgPreview} alt="Background removed preview"
                     style={{ width: '100%', maxHeight: 240, objectFit: 'contain', borderRadius: 12, marginTop: 14, background: 'repeating-conic-gradient(#ddd 0% 25%, #fff 0% 50%) 0 0/18px 18px' }} />
                   <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
-                    <button className="btn coral small" onClick={applyBgRemove}>Use this cutout</button>
+                    <button className="btn primary small" onClick={applyBgRemove}>Use this cutout</button>
                     <button className="btn ghost small" onClick={() => setBgPreview('')}>Try again</button>
                   </div>
                 </>
@@ -460,7 +462,7 @@ export default function DesignStudio({ productId, initial, go }: {
           <Qty value={qty} onChange={setQty} />
           <button className="btn ghost small" onClick={saveDesign}>Save design</button>
         </div>
-        <button className="btn coral" style={{ width: '100%', justifyContent: 'center', marginTop: 14 }} onClick={addToCart}>
+        <button className="btn primary" style={{ width: '100%', justifyContent: 'center', marginTop: 14 }} onClick={addToCart}>
           Add to cart
         </button>
       </div>
@@ -514,11 +516,8 @@ export default function DesignStudio({ productId, initial, go }: {
               </span>
             </div>
           )}
-          <div className="press-stage">
-            <span className="press-mark press-mark-tl">+</span>
-            <span className="press-mark press-mark-tr">+</span>
-            <span className="press-mark press-mark-bl">+</span>
-            <span className="press-mark press-mark-br">+</span>
+          <div className="preview-stage">
+            <span className="preview-badge">3D preview · 360 degrees</span>
             {is3D ? (
               <LazyProduct3D productId={productId} color={color} elements={elements}
                 showGuide={showGuide} autoRotate={autoRotate} viewCommand={viewCommand}
@@ -531,7 +530,9 @@ export default function DesignStudio({ productId, initial, go }: {
           {is3D ? (
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', justifyContent: 'center', marginTop: 12 }}>
               {viewBtn('front', 'Front')}{viewBtn('left', 'Left')}{viewBtn('right', 'Right')}
-              {viewBtn('back', 'Back')}{viewBtn('top', 'Top')}{viewBtn('reset', 'Reset view')}
+              {viewBtn('back', 'Back')}{viewBtn('top', 'Top')}
+              {viewBtn('zoomIn', 'Zoom in')}{viewBtn('zoomOut', 'Zoom out')}
+              {viewBtn('reset', 'Reset view')}
             </div>
           ) : (
             <>
@@ -544,7 +545,7 @@ export default function DesignStudio({ productId, initial, go }: {
             </>
           )}
           <p className="muted" style={{ textAlign: 'center', fontSize: 14, margin: '10px 0 0' }}>
-            Hold the product and move it with your hand. Scroll or pinch to zoom.
+            Drag to turn 360 degrees. Scroll or pinch to zoom. Right drag or two fingers to move it around.
           </p>
           {notice && <p style={{ background: 'var(--cream)', borderRadius: 12, padding: '12px 14px', lineHeight: 1.55, maxWidth: 620, margin: '14px auto 0' }}>{notice}</p>}
         </section>

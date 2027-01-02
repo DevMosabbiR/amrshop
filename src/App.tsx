@@ -2,13 +2,15 @@
 
 // AmrShop app shell. Simple state routing for v1; every page lives in
 // its own folder and customer and admin stay strictly separated.
-import { useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { Header, Footer, MobileBottomBar, type Route } from './components/shop/Header'
 import { Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
 import Home from './pages/home'
 import Account from './pages/account'
-import Admin from './pages/admin'
-import DesignStudio from './features/design-editor/DesignStudio'
+// Studio and admin load on demand, so shop pages stay light and
+// never download the 3D preview code.
+const Admin = lazy(() => import('./pages/admin'))
+const DesignStudio = lazy(() => import('./features/design-editor/DesignStudio'))
 import { store } from './lib/storage/local-store'
 import type { ProductId } from './lib/shared/types'
 
@@ -43,7 +45,7 @@ export default function App() {
   return (
     <>
       <Header go={go} route={route} />
-      {body}
+      <Suspense fallback={<main className="wrap page-top"><p className="muted">Loading</p></main>}>{body}</Suspense>
       <Footer go={go} />
       {route.page !== 'admin' && route.page !== 'design' ? <MobileBottomBar go={go} route={route} /> : null}
     </>

@@ -92,3 +92,21 @@ photo cards and prices, delivery and payment strip, recently
 designed marquee, sticky mobile bottom bar (Shop, Design, Cart,
 Track). No Admin in menu. Mobile rules only in
 src/styles/responsive/mobile.css.
+
+## Marketplace redesign, 3D only in preview (2027-01-02)
+Dev chose a big marketplace style reference (Zazzle coffee mugs) and
+asked for the same type of ecommerce website in white, simple
+minimalist, black and white luxury. Structure follows the reference
+flow with AmrShop name, copy, photos and designs only: utility bar,
+logo, large search with category, account and cart, category nav,
+promo hero photo grid, occasion tiles, best sellers, collection,
+create banner, template row, filters and sort on the shop page,
+gallery detail page with Personalise CTA, mega footer.
+Only the studio preview is 3D: full 360 rotate every direction,
+zoom in and out buttons plus scroll and pinch, pan, view buttons,
+auto spin. Everywhere else uses light WebP product photos with lazy
+loading and fixed aspect ratios. Home, shop and detail load zero
+canvas and never download the 3D chunk; studio, admin and the font
+library load on demand. Desktop styles only in theme.css, tablet
+only in responsive/tablet.css, mobile only in
+responsive/mobile.css.

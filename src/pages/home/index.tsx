@@ -1,8 +1,9 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Customer landing page: a real shop storefront, assembled from
-// section files so each block can change on its own.
-import { Hero, OfferStrip, TrustStrip, BestSellers, Shelf, RecentlyDesigned, HowItWorks, TemplateStrip, Journey, Faq, FinalCta } from './sections'
+// Customer home page, marketplace style: promo hero with product
+// photos, occasion tiles, best sellers, collection, create banner,
+// templates, how it works, journey, questions and final call.
+import { Hero, OfferStrip, OccasionTiles, BestSellers, Shelf, CreateBanner, TemplateStrip, HowItWorks, TrustStrip, Journey, Faq, FinalCta } from './sections'
 import type { Route } from '../../components/shop/Header'
 
 export default function Home({ go }: { go: (r: Route) => void }) {
@@ -10,12 +11,13 @@ export default function Home({ go }: { go: (r: Route) => void }) {
     <main>
       <Hero go={go} />
       <OfferStrip />
-      <TrustStrip />
+      <OccasionTiles go={go} />
       <BestSellers go={go} />
       <Shelf go={go} />
-      <RecentlyDesigned go={go} />
-      <HowItWorks go={go} />
+      <CreateBanner go={go} />
       <TemplateStrip go={go} />
+      <HowItWorks go={go} />
+      <TrustStrip />
       <Journey go={go} />
       <Faq />
       <FinalCta go={go} />

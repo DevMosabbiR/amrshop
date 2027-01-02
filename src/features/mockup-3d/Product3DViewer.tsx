@@ -16,7 +16,7 @@ import { buildBottle } from '../products/bottle/model3d'
 import { buildPlate } from '../products/plate/model3d'
 import { buildPen } from '../products/pen/model3d'
 
-export type ViewName = 'front' | 'back' | 'left' | 'right' | 'top' | 'reset'
+export type ViewName = 'front' | 'back' | 'left' | 'right' | 'top' | 'reset' | 'zoomIn' | 'zoomOut'
 export interface CaptureApi {
   capture: (format: 'png' | 'jpeg') => string | null
 }
@@ -136,8 +136,13 @@ export default function Product3DViewer(p: Props) {
     controls.target.set(0, model.centerY, 0)
     controls.enableDamping = true
     controls.dampingFactor = 0.07
-    controls.enablePan = false
+    // Preview only 3D: rotate every direction, zoom and pan.
+    controls.enablePan = !isCard
+    controls.screenSpacePanning = true
+    controls.panSpeed = 0.8
     controls.enableZoom = !isCard
+    controls.zoomSpeed = 0.9
+    controls.rotateSpeed = 0.9
     controls.minDistance = 2.4
     controls.maxDistance = 10
     controls.autoRotate = !!propsRef.current.autoRotate
@@ -205,7 +210,7 @@ export default function Product3DViewer(p: Props) {
           s.camera.aspect = w / h
           s.camera.updateProjectionMatrix()
           // Warm studio backdrop baked into the download.
-          const bg = new THREE.Color(format === 'jpeg' ? '#fff6ea' : '#fffaf2')
+          const bg = new THREE.Color('#ffffff')
           s.scene.background = bg
           s.controls.update()
           s.renderer.render(s.scene, s.camera)
@@ -263,6 +268,14 @@ export default function Product3DViewer(p: Props) {
     if (!s || !p.viewCommand) return
     const d = s.model.cameraDistance
     const cy = s.model.centerY
+    if (p.viewCommand.name === 'zoomIn' || p.viewCommand.name === 'zoomOut') {
+      const factor = p.viewCommand.name === 'zoomIn' ? 0.72 : 1.38
+      const offset = s.camera.position.clone().sub(s.controls.target)
+      const len = Math.min(10, Math.max(2.4, offset.length() * factor))
+      s.camera.position.copy(s.controls.target).add(offset.setLength(len))
+      return
+    }
+    if (p.viewCommand.name === 'reset') s.controls.target.set(0, cy, 0)
     const targets: Record<ViewName, [number, number, number]> = {
       front: [0, cy + 0.55, d],
       back: [0, cy + 0.55, -d],
@@ -270,6 +283,7 @@ export default function Product3DViewer(p: Props) {
       right: [d, cy + 0.55, 0],
       top: [0.01, cy + d, 0.9],
       reset: [0.9, cy + 1.15, d * 1.16],
+      zoomIn: [0, cy, d], zoomOut: [0, cy, d],
     }
     const [tx, ty, tz] = targets[p.viewCommand.name]
     const from = s.camera.position.clone()
