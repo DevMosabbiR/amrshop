@@ -4,7 +4,8 @@
 // its own folder and customer and admin stay strictly separated.
 import { useEffect, useState } from 'react'
 import { Header, Footer, type Route } from './components/shop/Header'
-import { Home, Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
+import { Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
+import Home from './pages/home'
 import Account from './pages/account'
 import Admin from './pages/admin'
 import DesignStudio from './features/design-editor/DesignStudio'
@@ -18,15 +19,15 @@ export default function App() {
 
   let body: React.ReactNode
   switch (route.page) {
-    case 'products': body = <Products go={go} />; break
+    case 'products': body = <Products key={route.query ?? ''} go={go} query={route.query} />; break
     case 'product': body = <ProductDetail id={route.id as ProductId} go={go} />; break
     case 'design': {
       const saved = route.designId ? store.designs().find((d) => d.id === route.designId) : undefined
       body = (
         <DesignStudio
-          key={route.id + (route.designId ?? '')}
+          key={route.id + (route.designId ?? '') + (route.blank ? 'blank' : '')}
           productId={route.id as ProductId}
-          initial={saved ? { color: saved.productColor, elements: saved.elements } : undefined}
+          initial={saved ? { color: saved.productColor, elements: saved.elements } : route.blank ? { color: '', elements: [] } : undefined}
           go={go}
         />
       )

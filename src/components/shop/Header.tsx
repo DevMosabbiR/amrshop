@@ -1,75 +1,117 @@
 // AmrShop, designed and built by Dev MosabbiR
 
-// Shop header and footer. The footer carries the AmrShop name only.
+// Customer shop header and footer. User side only: shop, studio,
+// tracking, account and cart. The footer carries the AmrShop name only.
+import { useState } from 'react'
 import { cartCount, useStoreVersion } from '../ui/ui'
 
 export type Route =
-  | { page: 'home' } | { page: 'products' }
-  | { page: 'product'; id: string } | { page: 'design'; id: string; designId?: string }
+  | { page: 'home' } | { page: 'products'; query?: string }
+  | { page: 'product'; id: string }
+  | { page: 'design'; id: string; designId?: string; blank?: boolean }
   | { page: 'cart' } | { page: 'checkout' } | { page: 'account'; tab?: string }
   | { page: 'admin' } | { page: 'confirmation'; orderId: string }
 
 export function Header({ go, route }: { go: (r: Route) => void; route: Route }) {
   useStoreVersion()
+  const [query, setQuery] = useState('')
+  const count = cartCount()
   const link = (label: string, r: Route, active: boolean) => (
-    <button key={label} onClick={() => go(r)}
-      style={{ background: 'none', border: 0, fontWeight: active ? 800 : 500, color: active ? 'var(--coral-dark)' : 'var(--ink)', padding: '8px 10px', fontSize: 15 }}>
+    <button key={label} onClick={() => go(r)} className={active ? 'nav-link on' : 'nav-link'}>
       {label}
     </button>
   )
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 40, background: 'rgba(255,250,242,.92)', backdropFilter: 'blur(10px)', borderBottom: '1px solid var(--line)' }}>
-      <div className="wrap" style={{ display: 'flex', alignItems: 'center', gap: 8, height: 68 }}>
-        <button onClick={() => go({ page: 'home' })} style={{ background: 'none', border: 0, display: 'flex', alignItems: 'center', gap: 10, marginRight: 'auto', padding: 0 }}>
-          <span style={{ width: 38, height: 38, borderRadius: 12, background: 'var(--coral)', color: '#fff', display: 'grid', placeItems: 'center', fontFamily: 'Sora', fontWeight: 800, fontSize: 20 }}>A</span>
-          <span style={{ fontFamily: 'Sora', fontWeight: 800, fontSize: 22, letterSpacing: '-.02em' }}>Amr<span style={{ color: 'var(--coral-dark)' }}>Shop</span></span>
-        </button>
-        <nav style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-          {link('Shop', { page: 'products' }, route.page === 'products' || route.page === 'product')}
-          {link('My account', { page: 'account' }, route.page === 'account')}
-          {link('Admin', { page: 'admin' }, route.page === 'admin')}
-          <button className="btn coral small" onClick={() => go({ page: 'cart' })}>
-            Cart{cartCount() ? ` (${cartCount()})` : ''}
-          </button>
-        </nav>
+    <>
+      <div className="announce-bar">
+        <span>Custom print, checked by hand before printing</span>
+        <span className="announce-dot" aria-hidden="true">·</span>
+        <span>Cash on delivery across Bangladesh</span>
       </div>
-    </header>
+      <header className="site-header">
+        <div className="wrap header-row">
+          <button className="logo" onClick={() => go({ page: 'home' })} aria-label="AmrShop home">
+            <span className="logo-mark">A</span>
+            <span className="logo-word">Amr<em>Shop</em></span>
+          </button>
+          <form
+            className="site-search"
+            onSubmit={(e) => { e.preventDefault(); go({ page: 'products', query: query.trim() }) }}
+          >
+            <span aria-hidden="true" className="search-icon">⌕</span>
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search mug, bottle, plate, pen"
+              aria-label="Search products"
+            />
+            <button type="submit">Search</button>
+          </form>
+          <nav className="site-nav" aria-label="Shop">
+            {link('Shop', { page: 'products' }, route.page === 'products' || route.page === 'product')}
+            {link('Design studio', { page: 'design', id: 'mug' }, route.page === 'design')}
+            {link('Track order', { page: 'account', tab: 'tracking' }, route.page === 'account')}
+            {link('My account', { page: 'account' }, route.page === 'account')}
+            <button className="btn coral small cart-btn" onClick={() => go({ page: 'cart' })}>
+              Cart{count ? <span className="cart-count">{count}</span> : null}
+            </button>
+          </nav>
+        </div>
+      </header>
+    </>
   )
 }
 
 export function Footer({ go }: { go: (r: Route) => void }) {
+  const col = (title: string, items: [string, Route][]) => (
+    <div>
+      <h4 className="footer-title">{title}</h4>
+      {items.map(([label, r]) => (
+        <button key={label} className="footer-link" onClick={() => go(r)}>{label}</button>
+      ))}
+    </div>
+  )
   return (
-    <footer style={{ background: '#23201d', color: '#f3e9da', marginTop: 90 }}>
-      <div className="wrap" style={{ padding: '56px 22px 34px', display: 'grid', gap: 34, gridTemplateColumns: 'repeat(auto-fit,minmax(210px,1fr))' }}>
+    <footer className="site-footer">
+      <div className="wrap footer-grid">
         <div>
-          <div style={{ fontFamily: 'Sora', fontWeight: 800, fontSize: 26 }}>Amr<span style={{ color: 'var(--coral)' }}>Shop</span></div>
-          <p style={{ color: '#cbbca6', lineHeight: 1.65, maxWidth: 300 }}>
-            Design your own pen, mug, bottle and plate. See it in 360 degrees before it is printed for you.
+          <div className="logo-word footer-logo">Amr<em>Shop</em></div>
+          <p className="footer-text">
+            A custom print shop for mugs, bottles, plates and pens.
+            Design yours, see it in true 3D, and we print and courier it to your door.
+          </p>
+          <div className="pay-row" aria-label="Payment methods">
+            <span>bKash</span><span>Nagad</span><span>Cash on delivery</span>
+          </div>
+        </div>
+        {col('Shop', [
+          ['Ceramic Mug', { page: 'product', id: 'mug' }],
+          ['Steel Bottle', { page: 'product', id: 'bottle' }],
+          ['Ceramic Plate', { page: 'product', id: 'plate' }],
+          ['Metal Pen', { page: 'product', id: 'pen' }],
+          ['All products', { page: 'products' }],
+        ])}
+        {col('Design', [
+          ['Open design studio', { page: 'design', id: 'mug' }],
+          ['Start with a blank mug', { page: 'design', id: 'mug', blank: true }],
+          ['My saved designs', { page: 'account', tab: 'designs' }],
+        ])}
+        {col('Your orders', [
+          ['Track my order', { page: 'account', tab: 'tracking' }],
+          ['My orders', { page: 'account', tab: 'orders' }],
+          ['My cart', { page: 'cart' }],
+          ['Checkout', { page: 'checkout' }],
+        ])}
+        <div>
+          <h4 className="footer-title">Print promise</h4>
+          <p className="footer-text">
+            Every design is checked by hand before printing. If your photo is too small
+            or blurry for a clean print, we tell you before we print.
           </p>
         </div>
-        <div>
-          <strong>Shop</strong>
-          {['Ceramic Mug', 'Steel Bottle', 'Ceramic Plate', 'Metal Pen'].map((n) => (
-            <div key={n} style={{ marginTop: 10 }}>
-              <button onClick={() => go({ page: 'products' })} style={{ background: 'none', border: 0, color: '#cbbca6', padding: 0 }}>{n}</button>
-            </div>
-          ))}
-        </div>
-        <div>
-          <strong>Your orders</strong>
-          {([['My designs', 'designs'], ['My orders', 'orders'], ['Track order', 'tracking']] as const).map(([n, tab]) => (
-            <div key={tab} style={{ marginTop: 10 }}>
-              <button onClick={() => go({ page: 'account', tab })} style={{ background: 'none', border: 0, color: '#cbbca6', padding: 0 }}>{n}</button>
-            </div>
-          ))}
-        </div>
-        <div>
-          <strong>Payment and delivery</strong>
-          <p style={{ color: '#cbbca6', lineHeight: 1.65 }}>bKash, Nagad and cash on delivery. Printed with care and sent by courier across Bangladesh.</p>
-        </div>
       </div>
-      <div style={{ borderTop: '1px solid #3a352f' }}>
-        <div className="wrap" style={{ padding: '18px 22px', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, color: '#a8977f', fontSize: 14 }}>
+      <div className="footer-bottom">
+        <div className="wrap footer-bottom-row">
           <span>© 2027 AmrShop. All rights reserved.</span>
           <span>Design it. See it. Own it.</span>
         </div>

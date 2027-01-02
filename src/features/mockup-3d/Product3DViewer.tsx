@@ -64,9 +64,9 @@ export default function Product3DViewer(p: Props) {
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !isCard })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, isCard ? 1.5 : 2))
     renderer.shadowMap.enabled = true
-    renderer.shadowMap.type = THREE.PCFShadowMap
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.0
+    renderer.toneMappingExposure = 1.06
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.domElement.style.width = '100%'
     renderer.domElement.style.height = '100%'
@@ -78,19 +78,23 @@ export default function Product3DViewer(p: Props) {
     const scene = new THREE.Scene()
     const pmrem = new THREE.PMREMGenerator(renderer)
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+    scene.environmentIntensity = 0.85
 
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100)
-    const key = new THREE.DirectionalLight(0xfff2e2, 1.7)
+    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100)
+    const key = new THREE.DirectionalLight(0xfff1de, 2.3)
     key.position.set(2.5, 7, 3)
     key.castShadow = true
     key.shadow.mapSize.set(isCard ? 1024 : 2048, isCard ? 1024 : 2048)
-    key.shadow.radius = 6
+    key.shadow.radius = 9
     key.shadow.bias = -0.0004
     scene.add(key)
-    const rim = new THREE.DirectionalLight(0xdfeaff, 0.9)
+    const fill = new THREE.PointLight(0xffe4c4, 12, 30)
+    fill.position.set(-4, 2.5, 5)
+    scene.add(fill)
+    const rim = new THREE.DirectionalLight(0xdfeaff, 1.1)
     rim.position.set(-5, 3, -4)
     scene.add(rim)
-    scene.add(new THREE.AmbientLight(0xfff6ea, 0.35))
+    scene.add(new THREE.HemisphereLight(0xfff6ea, 0x8a6a4a, 0.5))
 
     const texture = makeDesignTexture(p.productId, propsRef.current.elements, !!propsRef.current.showGuide, () => refreshTexture())
     const model = (BUILDERS[p.productId] ?? buildMug)(propsRef.current.color, texture)
@@ -103,8 +107,25 @@ export default function Product3DViewer(p: Props) {
     ground.position.y = model.groundY + 0.001
     ground.receiveShadow = true
     scene.add(ground)
+    // Soft contact shadow, like a product photo on a table.
+    const shadowCanvas = document.createElement('canvas')
+    shadowCanvas.width = shadowCanvas.height = 256
+    const sctx = shadowCanvas.getContext('2d')!
+    const grad = sctx.createRadialGradient(128, 128, 10, 128, 128, 128)
+    grad.addColorStop(0, 'rgba(60,38,20,0.42)')
+    grad.addColorStop(0.55, 'rgba(60,38,20,0.18)')
+    grad.addColorStop(1, 'rgba(60,38,20,0)')
+    sctx.fillStyle = grad
+    sctx.fillRect(0, 0, 256, 256)
+    const contact = new THREE.Mesh(
+      new THREE.PlaneGeometry(3.4, 3.4),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shadowCanvas), transparent: true, depthWrite: false }),
+    )
+    contact.rotation.x = -Math.PI / 2
+    contact.position.y = model.groundY + 0.002
+    scene.add(contact)
 
-    camera.position.set(1.4, model.centerY + 0.9, model.cameraDistance * (isCard ? 1.2 : 1))
+    camera.position.set(0.9, model.centerY + 1.15, model.cameraDistance * (isCard ? 1.42 : 1.16))
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.target.set(0, model.centerY, 0)
     controls.enableDamping = true
@@ -242,7 +263,7 @@ export default function Product3DViewer(p: Props) {
       left: [-d, cy + 0.55, 0],
       right: [d, cy + 0.55, 0],
       top: [0.01, cy + d, 0.9],
-      reset: [1.4, cy + 0.9, d],
+      reset: [0.9, cy + 1.15, d * 1.16],
     }
     const [tx, ty, tz] = targets[p.viewCommand.name]
     const from = s.camera.position.clone()

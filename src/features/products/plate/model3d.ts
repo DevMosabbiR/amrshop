@@ -20,10 +20,14 @@ export function buildPlate(color: string, texture: THREE.Texture): ProductModel 
   foot.rotation.x = Math.PI / 2
   foot.position.y = 0.05
   group.add(foot)
+  const rimLine = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.012, 8, 128), mat)
+  rimLine.rotation.x = Math.PI / 2
+  rimLine.position.y = 0.47
+  group.add(rimLine)
   const designMesh = new THREE.Mesh(new THREE.CircleGeometry(1.04, 96), designMaterial(texture))
   designMesh.rotation.x = -Math.PI / 2
   designMesh.position.y = 0.185
   group.add(designMesh)
-  group.rotation.x = 0.32
-  return { group, designMesh, colorMaterials: [mat], centerY: 0.35, cameraDistance: 6.1, groundY: -0.25 }
+  group.rotation.x = 0.52
+  return { group, designMesh, colorMaterials: [mat], centerY: 0.35, cameraDistance: 5.4, groundY: -0.25 }
 }

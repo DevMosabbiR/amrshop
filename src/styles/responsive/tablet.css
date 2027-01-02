@@ -8,3 +8,19 @@
   .studio-inspector{grid-column:3;grid-row:1/span 2}
   .studio-rail{grid-row:1/span 2}
 }
+
+/* Premium landing on tablet. Tablet only, this file only. */
+@media(max-width:1080px){
+  .shelf-grid{grid-template-columns:repeat(2,1fr)}
+  .trust-strip{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(3){border-left:0}
+  .trust-item:nth-child(n+3){border-top:1px solid var(--line)}
+  .footer-grid{grid-template-columns:1fr 1fr 1fr}
+  .site-search{max-width:300px}
+}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .template-banner,.final-cta,.journey{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:1fr}
+  .site-search{display:none}
+}

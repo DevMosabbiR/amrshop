@@ -21,6 +21,16 @@ export function buildBottle(color: string, texture: THREE.Texture): ProductModel
   const capTop = shadowed(new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.35, 0.06, 72), mat))
   capTop.position.y = 2.87
   group.add(capTop)
+  for (let i = 0; i < 3; i++) {
+    const groove = new THREE.Mesh(new THREE.TorusGeometry(0.352, 0.008, 8, 72), mat)
+    groove.rotation.x = Math.PI / 2
+    groove.position.y = 2.5 + i * 0.11
+    group.add(groove)
+  }
+  const baseRing = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.02, 10, 72), mat)
+  baseRing.rotation.x = Math.PI / 2
+  baseRing.position.y = 0.07
+  group.add(baseRing)
   const designMesh = new THREE.Mesh(
     new THREE.CylinderGeometry(0.626, 0.626, 1.42, 96, 1, true),
     designMaterial(texture),

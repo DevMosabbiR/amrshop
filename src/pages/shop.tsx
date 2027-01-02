@@ -6,7 +6,6 @@ import { allProducts, catalogueById } from '../features/products/registry'
 import MockupCanvas from '../features/mockup-3d/MockupCanvas'
 import LazyProduct3D from '../features/mockup-3d/LazyProduct3D'
 import CardProduct3D from '../features/mockup-3d/CardProduct3D'
-import { TEMPLATES } from '../features/design-editor/templates'
 import { store } from '../lib/storage/local-store'
 import { taka, uid, type DesignElement, type ProductId } from '../lib/shared/types'
 import { Empty, Qty, useStoreVersion } from '../components/ui/ui'
@@ -16,7 +15,7 @@ const sample = (text: string, font: string, color = '#23201d', size = 12): Desig
   { id: 's1', kind: 'text', text, fontFamily: `'${font}', serif`, size, x: 50, y: 46, rotation: 0, color },
   { id: 's2', kind: 'shape', shape: 'heart', size: size * 0.8, x: 50, y: 68, rotation: 0, color: '#ff6a3d' },
 ]
-const SAMPLES: Record<string, DesignElement[]> = {
+export const SAMPLES: Record<string, DesignElement[]> = {
   mug: sample('Good morning', 'Playfair Display'),
   bottle: sample('Stay strong', 'Bebas Neue', '#ffffff', 17),
   plate: sample('Ayesha & Rahim', 'Great Vibes', '#23201d', 10),
@@ -30,7 +29,7 @@ export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void 
   const [angle, setAngle] = useState(0)
   const is3D = BUILT_IN_3D.includes(id)
   return (
-    <article className="card shelf-card" style={{ overflow: 'hidden' }}>
+    <article className="card shelf-card product-card">
       {is3D ? (
         <CardProduct3D productId={id} color={p.colors[0].hex} name={p.name}
           elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} />
@@ -39,105 +38,37 @@ export function ProductCard({ id, go }: { id: ProductId; go: (r: Route) => void 
           <MockupCanvas productId={id} color={p.colors[0].hex} elements={SAMPLES[id] ?? sample('Your design', 'Playfair Display')} angle={angle} onAngle={setAngle} />
         </div>
       )}
-      <div style={{ padding: '18px 20px 22px' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10 }}>
-          <h3 style={{ fontSize: 20 }}>{p.name}</h3>
+      <div className="product-card-body">
+        <div className="product-tags">
+          <span className="tag tag-coral">Custom print</span>
+          <span className="tag">{is3D ? 'True 3D preview' : 'Photo preview'}</span>
+        </div>
+        <div className="product-card-head">
+          <h3>{p.name}</h3>
           <span className="price">{taka(p.price)}</span>
         </div>
-        <p className="muted" style={{ lineHeight: 1.6, margin: '8px 0 16px' }}>{p.tagline}. {is3D ? 'Hold it and turn it in 3D.' : 'Drag it to spin the product.'}</p>
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <button className="btn coral small" onClick={() => go({ page: 'design', id })}>Design yours</button>
-          <button className="btn ghost small" onClick={() => go({ page: 'product', id })}>Details</button>
+        <p className="product-card-sub">{p.tagline}. {is3D ? 'Hold it and turn it in 3D.' : 'Drag it to spin the product.'}</p>
+        <p className="product-card-meta">Ready in about {p.deliveryDays} days · Cash on delivery</p>
+        <div className="product-card-actions">
+          <button className="btn coral" onClick={() => go({ page: 'design', id })}>Design yours</button>
+          <button className="btn ghost" onClick={() => go({ page: 'product', id })}>Details</button>
         </div>
       </div>
     </article>
   )
 }
 
-export function Home({ go }: { go: (r: Route) => void }) {
-  return (
-    <main>
-      <section className="wrap" style={{ display: 'grid', gap: 30, gridTemplateColumns: 'repeat(auto-fit,minmax(320px,1fr))', alignItems: 'center', paddingTop: 54 }}>
-        <div>
-          <p className="eyebrow">Printing press and custom studio</p>
-          <h1 style={{ fontSize: 'clamp(42px,6.5vw,72px)', lineHeight: 1.04, margin: '14px 0' }}>
-            Design it.<br />See it in <span className="serif" style={{ color: 'var(--coral-dark)' }}>360 degrees.</span><br />Own it.
-          </h1>
-          <p className="muted" style={{ fontSize: 18, lineHeight: 1.7, maxWidth: 520 }}>
-            Put your photo, logo or words on a mug, bottle, plate or pen.
-            Spin the product, check every side, then we print and courier it to your door.
-          </p>
-          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 26 }}>
-            <button className="btn coral" onClick={() => go({ page: 'products' })}>Start designing</button>
-            <button className="btn ghost" onClick={() => go({ page: 'account', tab: 'tracking' })}>Track my order</button>
-          </div>
-          <p className="muted" style={{ marginTop: 18, fontSize: 14 }}>Free font library · PNG and JPEG preview · bKash, Nagad, cash on delivery</p>
-        </div>
-        <div className="press-stage">
-          <span className="press-mark press-mark-tl">+</span>
-          <span className="press-mark press-mark-tr">+</span>
-          <LazyProduct3D productId="mug" color="#ffffff" elements={SAMPLES.mug} height={520} autoRotate={false} />
-          <p className="muted" style={{ textAlign: 'center', margin: '0 0 14px', fontSize: 14, position: 'relative', zIndex: 2 }}>
-            Hold the mug and move it. True 3D, every side.
-          </p>
-        </div>
-      </section>
-
-      <section className="wrap" style={{ marginTop: 84 }}>
-        <p className="eyebrow">On the studio shelf</p>
-        <h2 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '10px 0 26px' }}>Pick a product, make it <span className="serif" style={{ color: 'var(--coral-dark)' }}>personal</span></h2>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(250px,1fr))' }}>
-          {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
-        </div>
-      </section>
-
-      <section className="wrap" style={{ marginTop: 84 }}>
-        <p className="eyebrow">How it works</p>
-        <h2 style={{ fontSize: 'clamp(30px,4vw,44px)', margin: '10px 0 26px' }}>From your idea to your doorstep</h2>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(220px,1fr))' }}>
-          {[
-            ['1. Design', 'Upload a photo or logo, add words, choose from hundreds of free fonts in every style.'],
-            ['2. Preview', 'Spin your product in 360 degrees and download a PNG or JPEG preview to share.'],
-            ['3. Order', 'Check out with bKash, Nagad or cash on delivery. We check your design by hand.'],
-            ['4. Delivery', 'We print, pack and courier it. Follow every step from your account until it arrives.'],
-          ].map(([t, d]) => (
-            <div key={t} className="card" style={{ padding: 26 }}>
-              <h3 style={{ fontSize: 20, marginBottom: 10 }}>{t}</h3>
-              <p className="muted" style={{ lineHeight: 1.65, margin: 0 }}>{d}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap" style={{ marginTop: 84 }}>
-        <div className="card" style={{ padding: 'clamp(26px,5vw,52px)', background: '#23201d', color: '#f7ecdc' }}>
-          <p className="eyebrow">Ready templates</p>
-          <h2 style={{ fontSize: 'clamp(28px,4vw,42px)', margin: '10px 0 14px' }}>Not sure where to start? Start with a template.</h2>
-          <p style={{ color: '#cbbca6', lineHeight: 1.7, maxWidth: 620 }}>
-            Birthday, wedding, corporate and Bangla designs are ready inside the studio.
-            Tap one, change the words, and it becomes yours.
-          </p>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '20px 0 26px' }}>
-            {TEMPLATES.map((t) => (
-              <span key={t.name} style={{ border: '1px solid #4a443c', borderRadius: 999, padding: '7px 14px', fontSize: 14 }}>{t.name}</span>
-            ))}
-          </div>
-          <button className="btn coral" onClick={() => go({ page: 'design', id: 'mug' })}>Open the design studio</button>
-        </div>
-      </section>
-    </main>
-  )
-}
-
-export function Products({ go }: { go: (r: Route) => void }) {
+export function Products({ go, query = '' }: { go: (r: Route) => void; query?: string }) {
+  const list = allProducts().filter((p) => !query || `${p.name} ${p.tagline}`.toLowerCase().includes(query.toLowerCase()))
   return (
     <main className="wrap" style={{ paddingTop: 44 }}>
       <p className="eyebrow">Shop</p>
       <h1 style={{ fontSize: 'clamp(34px,5vw,54px)', margin: '10px 0 8px' }}>Every product, ready for your design</h1>
       <p className="muted" style={{ lineHeight: 1.7, maxWidth: 620 }}>Every product below is live 3D. Hold one and turn it in your hand before you even start designing.</p>
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', marginTop: 30 }}>
-        {allProducts().map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
+        {list.map((p) => <ProductCard key={p.id} id={p.id} go={go} />)}
       </div>
+      {!list.length && <p className="muted" style={{ marginTop: 24 }}>No product matches “{query}”. Try mug, bottle, plate or pen.</p>}
     </main>
   )
 }
@@ -175,12 +106,14 @@ export function ProductDetail({ id, go }: { id: ProductId; go: (r: Route) => voi
         </div>
         <div style={{ display: 'flex', gap: 14, alignItems: 'center', flexWrap: 'wrap', marginTop: 26 }}>
           <Qty value={qty} onChange={setQty} />
-          <button className="btn coral" onClick={() => go({ page: 'design', id })}>Design yours now</button>
+          <button className="btn coral" onClick={() => go({ page: 'design', id })}>Design with the sample</button>
+          <button className="btn ghost" onClick={() => go({ page: 'design', id, blank: true })}>Start blank</button>
         </div>
         <div className="card" style={{ padding: 20, marginTop: 28, lineHeight: 1.8 }}>
           <div><strong>Print size:</strong> {p.printSize}</div>
           <div><strong>Ready in:</strong> about {p.deliveryDays} days, then courier delivery</div>
           <div><strong>Preview:</strong> free PNG and JPEG download in the studio</div>
+          <div><strong>Demo design:</strong> fully editable. Type your words and the demo words are replaced.</div>
           <div><strong>Payment:</strong> bKash, Nagad or cash on delivery</div>
         </div>
       </div>

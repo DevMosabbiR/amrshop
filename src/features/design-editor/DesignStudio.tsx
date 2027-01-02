@@ -39,7 +39,7 @@ export default function DesignStudio({ productId, initial, go }: {
 }) {
   const product = catalogueById(productId)
   const is3D = BUILT_IN.includes(productId)
-  const [color, setColor] = useState(initial?.color ?? product.colors[0].hex)
+  const [color, setColor] = useState(initial?.color || product.colors[0].hex)
   const [elements, setElements] = useState<DesignElement[]>(initial?.elements ?? (productId === 'pen' ? [
     { id: uid(), kind: 'text', text: 'Your name', fontFamily: "'Poppins', sans-serif", size: 30, x: 50, y: 50, rotation: 90, color: '#ffffff' },
   ] : [
@@ -47,6 +47,12 @@ export default function DesignStudio({ productId, initial, go }: {
     { id: uid(), kind: 'text', text: 'made by you', fontFamily: "'Caveat', cursive", size: 8, x: 50, y: 64, rotation: 0, color: '#ff6a3d' },
   ]))
   const [selectedId, setSelectedId] = useState<string | null>(null)
+  // Demo design: the sample words shown first. They are fully
+  // editable and removable. Typing your own words replaces them,
+  // and Start blank clears them in one tap.
+  const [isDemo, setIsDemo] = useState(!initial)
+  const demoIds = useRef<Set<string>>(new Set(!initial ? elements.map((e) => e.id) : []))
+  const [demoWords, setDemoWords] = useState('')
   const [tool, setTool] = useState<Tool>('text')
   const [angle, setAngle] = useState(0)
   const [zoom, setZoom] = useState(1)
@@ -74,8 +80,35 @@ export default function DesignStudio({ productId, initial, go }: {
     future.current = []
     setElements(next)
   }
-  const patch = (id: string, part: Partial<DesignElement>) =>
+  const patch = (id: string, part: Partial<DesignElement>) => {
+    if (isDemo && demoIds.current.has(id) && part.text !== undefined) {
+      // First edit of demo words: the rest of the demo design goes,
+      // so no demo text is ever stuck on the product.
+      setIsDemo(false)
+      setElements((els) => els.filter((e) => e.id === id || !demoIds.current.has(e.id))
+        .map((e) => (e.id === id ? { ...e, ...part } : e)))
+      return
+    }
     setElements((els) => els.map((e) => (e.id === id ? { ...e, ...part } : e)))
+  }
+  const startBlank = () => {
+    commit([])
+    setSelectedId(null)
+    setIsDemo(false)
+    setNotice('Blank product. Add your words, photo or a template.')
+  }
+  const replaceDemo = () => {
+    const words = demoWords.trim()
+    if (!words) { setNotice('Type your words first, then tap Replace demo text.'); return }
+    const first = elements.find((e) => e.kind === 'text')
+    const el: DesignElement = first
+      ? { ...first, id: uid(), text: words }
+      : { id: uid(), kind: 'text', text: words, fontFamily: "'Playfair Display', serif", size: 12, x: 50, y: 50, rotation: 0, color: productId === 'bottle' || productId === 'pen' ? '#ffffff' : '#23201d' }
+    commit([el])
+    setSelectedId(el.id)
+    setIsDemo(false)
+    setNotice('Demo text replaced with your words.')
+  }
   const undo = () => {
     const prev = history.current.pop()
     if (prev) { future.current.push(elements); setElements(prev) }
@@ -90,18 +123,19 @@ export default function DesignStudio({ productId, initial, go }: {
       size: 13, x: 50, y: 50, rotation: 0,
       color: productId === 'bottle' || productId === 'pen' ? '#ffffff' : '#23201d', ...preset,
     }
-    commit([...elements, el]); setSelectedId(el.id)
+    commit([...(isDemo ? [] : elements), el]); setSelectedId(el.id); setIsDemo(false)
   }
   const addShape = (shape: ShapeKind) => {
     const el: DesignElement = { id: uid(), kind: 'shape', shape, size: 26, x: 50, y: 50, rotation: 0, color: '#ff6a3d' }
-    commit([...elements, el]); setSelectedId(el.id)
+    commit([...(isDemo ? [] : elements), el]); setSelectedId(el.id); setIsDemo(false)
   }
   const onUpload = (file: File) => {
     const reader = new FileReader()
     reader.onload = () => {
       const el: DesignElement = { id: uid(), kind: 'image', src: String(reader.result), size: 62, x: 50, y: 50, rotation: 0, color: '#000000' }
-      commit([...elements, el]); setSelectedId(el.id)
-      setNotice('Photo added. Use Remove background below if you want only the subject printed.')
+      commit([...(isDemo ? [] : elements), el]); setSelectedId(el.id); setIsDemo(false)
+      setBgTarget(el.id); setBgPreview('')
+      setNotice('Photo added. Tap Preview removal below to remove its background.')
     }
     reader.readAsDataURL(file)
   }
@@ -179,7 +213,7 @@ export default function DesignStudio({ productId, initial, go }: {
           <div className="grid" style={{ gridTemplateColumns: '1fr 1fr', gap: 10 }}>
             {TEMPLATES.map((t) => (
               <button key={t.name} className="card" style={{ padding: 16, textAlign: 'left' }}
-                onClick={() => { commit(t.make()); setSelectedId(null) }}>
+                onClick={() => { commit(t.make()); setSelectedId(null); setIsDemo(false) }}>
                 <strong>{t.name}</strong>
                 <span className="muted" style={{ display: 'block', fontSize: 13, marginTop: 4 }}>{t.mood}</span>
               </button>
@@ -190,6 +224,19 @@ export default function DesignStudio({ productId, initial, go }: {
       {tool === 'text' && (
         <div>
           <h3 className="studio-panel-title">Add words</h3>
+          {isDemo && (
+            <div className="demo-box">
+              <strong>Demo text is on the product</strong>
+              <p>Type your words and the demo text is replaced. Or clear it and start blank.</p>
+              <input placeholder="Your words, for example Happy Birthday Rafi" value={demoWords}
+                onChange={(e) => setDemoWords(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && replaceDemo()} />
+              <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 10 }}>
+                <button className="btn coral small" onClick={replaceDemo}>Replace demo text</button>
+                <button className="btn ghost small" onClick={startBlank}>Remove demo design</button>
+              </div>
+            </div>
+          )}
           <div style={{ display: 'grid', gap: 10 }}>
             <button className="btn coral" style={{ justifyContent: 'center' }} onClick={() => addText({ text: 'Your headline', size: 18, bold: true })}>Add a heading</button>
             <button className="btn ghost" style={{ justifyContent: 'center' }} onClick={() => addText()}>Add body text</button>
@@ -207,7 +254,14 @@ export default function DesignStudio({ productId, initial, go }: {
           <button className="btn coral" style={{ width: '100%', justifyContent: 'center' }} onClick={() => fileRef.current?.click()}>
             Upload photo or logo
           </button>
-          <p className="muted" style={{ lineHeight: 1.65 }}>A clear, bright picture prints best. Remove its background here so only the subject prints.</p>
+          <div className="bg-remove-card">
+            <strong>Remove background</strong>
+            <p>Upload a photo or logo, then remove its background here so only your subject prints on the product. No white box, no messy edges.</p>
+            <button className="btn ghost small" onClick={() => fileRef.current?.click()}>
+              Upload and remove background
+            </button>
+          </div>
+          <p className="muted" style={{ lineHeight: 1.65 }}>A clear, bright picture prints best.</p>
           <div style={{ display: 'grid', gap: 10 }}>
             {imageLayers.map((el) => (
               <div key={el.id} className="card" style={{ padding: 12, display: 'flex', gap: 12, alignItems: 'center' }}>
@@ -347,7 +401,9 @@ export default function DesignStudio({ productId, initial, go }: {
         <div>
           {selected.kind === 'text' && (
             <>
-              <textarea rows={2} value={selected.text ?? ''} style={{ marginTop: 10 }}
+              <label style={{ marginTop: 12 }}>Your words{isDemo && demoIds.current.has(selected.id) ? ' (typing replaces the demo text)' : ''}</label>
+              <textarea rows={2} value={selected.text ?? ''}
+                onFocus={(e) => { if (isDemo && demoIds.current.has(selected.id)) e.target.select() }}
                 onChange={(e) => patch(selected.id, { text: e.target.value })} />
               <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 10 }}>
                 <button className={selected.bold ? 'chip on' : 'chip'} onClick={() => patch(selected.id, { bold: !selected.bold })}>Bold</button>
@@ -444,6 +500,15 @@ export default function DesignStudio({ productId, initial, go }: {
         {panel}
 
         <section className="studio-stage">
+          {isDemo && (
+            <div className="demo-banner">
+              <span><strong>Demo design.</strong> Type your words in the Text tool and it is replaced.</span>
+              <span style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                <button className="chip" onClick={() => setTool('text')}>Replace demo text</button>
+                <button className="chip" onClick={startBlank}>Start blank</button>
+              </span>
+            </div>
+          )}
           <div className="press-stage">
             <span className="press-mark press-mark-tl">+</span>
             <span className="press-mark press-mark-tr">+</span>

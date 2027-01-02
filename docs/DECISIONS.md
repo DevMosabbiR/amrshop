@@ -48,3 +48,30 @@
   when Dev names a file or area, work only there, so fixing one
   thing never breaks the others. Mobile responsive work touches
   only src/styles/responsive/mobile.css.
+
+## Premium shop landing, realism, demo text (2027-01-02)
+Dev direction: product must look 100 percent real while staying 3D
+rotatable; demo text removable and replaced when user types; background
+remove clearly visible; landing premium like a real ecommerce shop with
+no AI vibe, good font, latest stylish cards, proper CTA; admin
+dashboard separate later, user side first, no Admin button in top menu.
+
+Done: Admin removed from header and footer navigation (admin route and
+code untouched, direct route only). Landing rebuilt as storefront:
+announcement bar, search header with cart count, hero with price from
+and trust points, trust strip, category chips, stylish product cards,
+3 step ordering, template banner, order journey, FAQ, final CTA, rich
+footer with bKash, Nagad and cash on delivery. Fraunces display serif
+with Manrope body. Landing sections live in src/pages/home/sections.tsx.
+Realism: procedural grain roughness and bump on ceramic glaze, bottle
+powder coat and pen metal, anisotropy on metal, coffee and crema in
+the mug, bottle cap grooves and base ring, plate rim line, soft
+shadows plus contact shadow, warmer studio light, product photo focal
+length, lifestyle depth backdrop. Honest limit: procedural 3D, closest
+to real in browser; exact physical stock needs scanned GLB models.
+Demo design: banner plus Text tool replace box; typing replaces demo
+words and removes the rest of the demo; Start blank and Remove demo
+design clear it; product page offers Design with the sample or Start
+blank; adding text, shape or photo also clears the demo.
+Background remove: clear card in Uploads before upload, upload opens
+the remover with strength slider and preview, inspector shortcut kept.
