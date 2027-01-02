@@ -110,7 +110,7 @@ export function BestSellers({ go }: { go: Go }) {
       <div className="best-row">
         {picks.map((p, i) => (
           <article key={p.id} className="best-card">
-            <button className="best-photo" onClick={() => go({ page: 'product', id: p.id })} aria-label={`View ${p.name}`}>
+            <button className={`best-photo${p.id === 'bottle' ? ' best-photo-bottle' : ''}`} onClick={() => go({ page: 'product', id: p.id })} aria-label={`View ${p.name}`}>
               <img src={`/products/${p.id}/mockup.webp`} alt={p.name} loading="lazy" />
               <span className="best-rank">No {i + 1}</span>
             </button>

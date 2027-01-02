@@ -42,6 +42,11 @@ export default function DesignStudio({ productId, initial, go }: {
   const [color, setColor] = useState(initial?.color || product.colors[0].hex)
   const [elements, setElements] = useState<DesignElement[]>(initial?.elements ?? (productId === 'pen' ? [
     { id: uid(), kind: 'text', text: 'Your name', fontFamily: "'Poppins', sans-serif", size: 30, x: 50, y: 50, rotation: 90, color: '#ffffff' },
+  ] : productId === 'bottle' ? [
+    // Bottle demo matches the reference and the bottle card:
+    // vertical white serif words in two columns, still a
+    // removable and replaceable demo design.
+    { id: uid(), kind: 'text', text: 'YOUR\nNAME', fontFamily: "'Playfair Display', serif", size: 21, x: 50, y: 50, rotation: -90, color: '#ffffff' },
   ] : [
     { id: uid(), kind: 'text', text: 'Your design', fontFamily: "'Playfair Display', serif", size: 11.5, x: 50, y: 44, rotation: 0, color: productId === 'bottle' ? '#ffffff' : '#23201d' },
     { id: uid(), kind: 'text', text: 'made by you', fontFamily: "'Caveat', cursive", size: 8, x: 50, y: 64, rotation: 0, color: '#ff6a3d' },
