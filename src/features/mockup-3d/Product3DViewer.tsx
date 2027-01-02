@@ -81,15 +81,17 @@ export default function Product3DViewer(p: Props) {
     scene.environmentIntensity = 0.85
 
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100)
-    const key = new THREE.DirectionalLight(0xfff1de, 2.3)
-    key.position.set(2.5, 7, 3)
+    // Daylight from the left, like Dev's reference photo session:
+    // a soft vertical highlight on the left third of the product.
+    const key = new THREE.DirectionalLight(0xfff4e2, 2.4)
+    key.position.set(-3.2, 7, 3.6)
     key.castShadow = true
     key.shadow.mapSize.set(isCard ? 1024 : 2048, isCard ? 1024 : 2048)
     key.shadow.radius = 9
     key.shadow.bias = -0.0004
     scene.add(key)
     const fill = new THREE.PointLight(0xffe4c4, 12, 30)
-    fill.position.set(-4, 2.5, 5)
+    fill.position.set(4, 2.5, 5)
     scene.add(fill)
     const rim = new THREE.DirectionalLight(0xdfeaff, 1.1)
     rim.position.set(-5, 3, -4)
@@ -125,7 +127,11 @@ export default function Product3DViewer(p: Props) {
     contact.position.y = model.groundY + 0.002
     scene.add(contact)
 
-    camera.position.set(0.9, model.centerY + 1.15, model.cameraDistance * (isCard ? 1.42 : 1.16))
+    camera.position.set(
+      model.initialX ?? 0.9,
+      model.centerY + (model.initialX !== undefined ? 0.55 : 1.15),
+      (isCard && model.cardCameraDistance ? model.cardCameraDistance : model.cameraDistance) * (isCard ? 1.42 : 1.16),
+    )
     const controls = new OrbitControls(camera, renderer.domElement)
     controls.target.set(0, model.centerY, 0)
     controls.enableDamping = true
@@ -280,10 +286,16 @@ export default function Product3DViewer(p: Props) {
 
   return (
     <div
-      ref={mountRef}
-      role="img"
-      aria-label={p.label ?? 'True 3D product preview. Drag to rotate the whole product.'}
+      className={`scene-stage scene-${p.productId}`}
       style={{ width: '100%', height: p.height ?? 540, position: 'relative' }}
-    />
+    >
+      <div className="scene-backdrop" aria-hidden="true" />
+      <div
+        ref={mountRef}
+        role="img"
+        aria-label={p.label ?? 'True 3D product preview. Drag to rotate the whole product.'}
+        style={{ position: 'absolute', inset: 0 }}
+      />
+    </div>
   )
 }

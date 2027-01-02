@@ -16,7 +16,7 @@ export function makeDesignTexture(
   // Texture size follows each surface shape, so print is never
   // stretched or squashed on the real product form.
   const dims: Record<string, [number, number]> = {
-    mug: [2048, 400], bottle: [1800, 580], pen: [720, 980], plate: [1400, 1400],
+    mug: [2048, 400], bottle: [1800, 1120], pen: [720, 980], plate: [1400, 1400],
   }
   const [cw, ch] = dims[productId] ?? [2048, 600]
   const canvas = document.createElement('canvas')
@@ -29,7 +29,7 @@ export function makeDesignTexture(
       : productId === 'pen'
         ? { x: 210, y: 70, w: 300, h: 840 }
         : productId === 'bottle'
-          ? { x: 530, y: 60, w: 740, h: 460 }
+          ? { x: 530, y: 70, w: 740, h: 980 }
           : { x: 664, y: 36, w: 720, h: 328 }
     elements.forEach((el) => drawElement(ctx, el, area, onReady))
     if (showGuide) {

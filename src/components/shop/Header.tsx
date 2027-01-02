@@ -119,3 +119,26 @@ export function Footer({ go }: { go: (r: Route) => void }) {
     </footer>
   )
 }
+
+// Sticky shop bar for phones, like a real store app: shop, design,
+// cart and tracking always one thumb tap away. Hidden on desktop in
+// theme.css, shown only by responsive/mobile.css.
+export function MobileBottomBar({ go, route }: { go: (r: Route) => void; route: Route }) {
+  useStoreVersion()
+  const count = cartCount()
+  const item = (label: string, icon: string, r: Route, active: boolean) => (
+    <button key={label} onClick={() => go(r)} className={active ? 'bottom-bar-item on' : 'bottom-bar-item'}>
+      <span aria-hidden="true">{icon}</span>{label}
+    </button>
+  )
+  return (
+    <nav className="mobile-bottom-bar" aria-label="Shop quick actions">
+      {item('Shop', '▦', { page: 'products' }, route.page === 'products' || route.page === 'product')}
+      {item('Design', '✎', { page: 'design', id: 'mug' }, route.page === 'design')}
+      <button onClick={() => go({ page: 'cart' })} className={route.page === 'cart' ? 'bottom-bar-item on' : 'bottom-bar-item'}>
+        <span aria-hidden="true">🛒</span>Cart{count ? <em className="cart-count">{count}</em> : null}
+      </button>
+      {item('Track', '◎', { page: 'account', tab: 'tracking' }, route.page === 'account')}
+    </nav>
+  )
+}

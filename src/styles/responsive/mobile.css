@@ -58,3 +58,35 @@
   .nav-link{font-size:14px;padding:7px 8px}
   .cart-btn{margin-left:auto}
 }
+
+/* Lifestyle scene on phones: keep the mat low so the product
+   stands tall in the frame like the reference photo. */
+@media(max-width:760px){
+  .scene-backdrop::after{height:20%}
+  .scene-backdrop::before{background-position:center 20%}
+}
+
+/* Ecommerce shopfront on phones: collage behind a readable hero,
+   best sellers in two columns, sticky shop bottom bar. */
+@media(max-width:760px){
+  .shop-hero .hero{padding-top:30px;padding-bottom:38px}
+  .hero-collage-track img{width:230px}
+  .hero-collage-shade{background:
+    linear-gradient(180deg,rgba(255,248,236,.96) 0%,rgba(255,248,236,.9) 52%,rgba(255,248,236,.62) 100%)}
+  .hero-search{max-width:none}
+  .hero-search button{padding:12px 14px}
+  .best-row{grid-template-columns:repeat(2,1fr);gap:14px}
+  .best-photo img{height:170px}
+  .best-body{padding:13px 14px 15px}
+  .recent-card{width:180px}
+  .recent-card img{height:170px}
+  body{padding-bottom:74px}
+  .mobile-bottom-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:60;
+    display:flex;background:rgba(35,32,29,.96);border-radius:18px;padding:8px;
+    box-shadow:0 18px 44px rgba(35,32,29,.35)}
+  .bottom-bar-item{flex:1;display:grid;justify-items:center;gap:2px;border:0;background:transparent;
+    color:#e9dcc8;font-size:12px;font-weight:700;padding:7px 2px;border-radius:12px;position:relative}
+  .bottom-bar-item span{font-size:18px;line-height:1}
+  .bottom-bar-item.on{background:var(--coral);color:#fff}
+  .bottom-bar-item .cart-count{position:absolute;top:2px;right:calc(50% - 24px);font-style:normal}
+}

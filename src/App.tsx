@@ -3,7 +3,7 @@
 // AmrShop app shell. Simple state routing for v1; every page lives in
 // its own folder and customer and admin stay strictly separated.
 import { useEffect, useState } from 'react'
-import { Header, Footer, type Route } from './components/shop/Header'
+import { Header, Footer, MobileBottomBar, type Route } from './components/shop/Header'
 import { Products, ProductDetail, Cart, Checkout, Confirmation } from './pages/shop'
 import Home from './pages/home'
 import Account from './pages/account'
@@ -45,6 +45,7 @@ export default function App() {
       <Header go={go} route={route} />
       {body}
       <Footer go={go} />
+      {route.page !== 'admin' && route.page !== 'design' ? <MobileBottomBar go={go} route={route} /> : null}
     </>
   )
 }

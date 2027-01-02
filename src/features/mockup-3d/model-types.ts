@@ -11,6 +11,10 @@ export interface ProductModel {
   colorMaterials: THREE.MeshPhysicalMaterial[]
   centerY: number
   cameraDistance: number
+  // Optional shelf framing and opening angle, so tall products like
+  // the reference bottle fill the card like a product photo.
+  cardCameraDistance?: number
+  initialX?: number
   groundY: number
 }
 

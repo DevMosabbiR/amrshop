@@ -17,7 +17,7 @@ const sample = (text: string, font: string, color = '#23201d', size = 12): Desig
 ]
 export const SAMPLES: Record<string, DesignElement[]> = {
   mug: sample('Good morning', 'Playfair Display'),
-  bottle: sample('Stay strong', 'Bebas Neue', '#ffffff', 17),
+  bottle: [{ id: 's1', kind: 'text', text: 'YOUR\nNAME', fontFamily: "'Playfair Display', serif", size: 21, x: 50, y: 50, rotation: -90, color: '#ffffff' }],
   plate: sample('Ayesha & Rahim', 'Great Vibes', '#23201d', 10),
   pen: [{ id: 's1', kind: 'text', text: 'AmrShop', fontFamily: "'Inter', sans-serif", size: 42, x: 50, y: 50, rotation: 90, color: '#ffffff' }],
 }

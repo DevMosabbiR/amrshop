@@ -75,3 +75,20 @@ design clear it; product page offers Design with the sample or Start
 blank; adding text, shape or photo also clears the demo.
 Background remove: clear card in Uploads before upload, upload opens
 the remover with strength slider and preview, inspector shortcut kept.
+
+## Bottle reference match and ecommerce vibe (2027-01-02)
+Dev sent the royal blue bottle reference photo again: that photo is
+the bar. Bottle model rebuilt to its proportions (height about 3.4
+times body diameter, wide flat cap about 8 percent of height, royal
+blue powder coat grain, soft sheen, seam under cap), sample design
+is vertical white serif text like the photo and stays removable.
+Every 3D stage now sits in a lifestyle scene: the real blank photo
+blurred into plants and light wall behind, woven mat below, red
+coffee mat for the bottle, daylight from the left.
+Dev also said the site still felt like a landing page, not a shop.
+Storefront now: full width animated photo collage hero with search,
+price from, CTA and trust row, offer marquee, best selling row with
+photo cards and prices, delivery and payment strip, recently
+designed marquee, sticky mobile bottom bar (Shop, Design, Cart,
+Track). No Admin in menu. Mobile rules only in
+src/styles/responsive/mobile.css.
